@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор карточек и скриншотов | Студия «Искра-В»</title>
+    <style>
+        :root {
+            --bg-dark: #0F172A;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --gold: #F6DC7A;
+            --blue: #38BDF8;
+            --gradient: linear-gradient(135deg, #F6DC7A 0%, #38BDF8 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-link {
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        select,
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg-dark);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .color-presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .preset-btn {
+            height: 38px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .preset-btn.active {
+            border-color: #FFFFFF;
+            transform: scale(1.05);
+        }
+
+        .btn-download {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient);
+            color: #0F172A;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-download:hover {
+            opacity: 0.92;
+        }
+
+        .preview-area {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .canvas-wrapper {
+            max-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: repeating-conic-gradient(#162032 0% 25%, #0F172A 0% 50%) 50% / 20px 20px;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 580px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .hint {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 860px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <a href="index.html" class="brand"><span>✦ V</span> Студия «Искра-В» — Конструктор</a>
+        <a href="index.html" class="back-link">← На главную</a>
+    </header>
+
+    <div class="workspace">
+        <!-- Левая панель настроек -->
+        <div class="panel">
+            <div class="form-group">
+                <label for="formatSelect">1. Формат карточки</label>
+                <select id="formatSelect" onchange="changeFormat()">
+                    <option value="rustore">RuStore / Google Play (1080×1920)</option>
+                    <option value="marketplace">Wildberries / Ozon (900×1200)</option>
+                    <option value="video">Обложка YouTube / VK Видео (1280×720)</option>
+                    <option value="post">Пост для соцсетей (1080×1080)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="imageInput">2. Загрузите скриншот или фото</label>
+                <input type="file" id="imageInput" accept="image/*" onchange="handleImageUpload(event)">
+            </div>
+
+            <div class="form-group">
+                <label for="titleInput">3. Главный заголовок</label>
+                <input type="text" id="titleInput" placeholder="Например: Умный сканер документов" value="Умный сканер документов" oninput="drawCanvas()">
+            </div>
+
+            <div class="form-group">
+                <label for="subInput">4. Подзаголовок или плашка</label>
+                <input type="text" id="subInput" placeholder="Например: Распознавание текста за 1 секунду" value="Распознавание текста за 1 секунду" oninput="drawCanvas()">
+            </div>
+
+            <div class="form-group">
+                <label>5. Стиль фона</label>
+                <div class="color-presets">
+                    <button class="preset-btn active" style="background: linear-gradient(135deg, #0F172A, #1E3A8A);" onclick="setBg('#0F172A', '#1E3A8A', this)" title="Фирменный тёмно-синий"></button>
+                    <button class="preset-btn" style="background: linear-gradient(135deg, #0F172A, #312E81);" onclick="setBg('#0F172A', '#312E81', this)" title="Глубокий индиго"></button>
+                    <button class="preset-btn" style="background: linear-gradient(135deg, #064E3B, #0F172A);" onclick="setBg('#064E3B', '#0F172A', this)" title="Изумрудный градиент"></button>
+                    <button class="preset-btn" style="background: linear-gradient(135deg, #7C2D12, #0F172A);" onclick="setBg('#7C2D12', '#0F172A', this)" title="Тёплый графит"></button>
+                </div>
+            </div>
+
+            <button class="btn-download" onclick="downloadImage()">Скачать готовый PNG ✦</button>
+        </div>
+
+        <!-- Правая область предпросмотра -->
+        <div class="preview-area">
+            <div class="canvas-wrapper">
+                <canvas id="editorCanvas" width="1080" height="1920"></canvas>
+            </div>
+            <p class="hint">Итоговый файл сохраняется в полном оригинальном разрешении (Full HD / 2K).</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('editorCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let uploadedImg = null;
+    let bgStart = '#0F172A';
+    let bgEnd = '#1E3A8A';
+
+    const formats = {
+        rustore: { width: 1080, height: 1920, name: 'rustore-card' },
+        marketplace: { width: 900, height: 1200, name: 'wb-ozon-card' },
+        video: { width: 1280, height: 720, name: 'video-cover' },
+        post: { width: 1080, height: 1080, name: 'social-post' }
+    };
+
+    function changeFormat() {
+        const key = document.getElementById('formatSelect').value;
+        canvas.width = formats[key].width;
+        canvas.height = formats[key].height;
+        drawCanvas();
+    }
+
+    function setBg(c1, c2, btn) {
+        bgStart = c1;
+        bgEnd = c2;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        drawCanvas();
+    }
+
+    function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                uploadedImg = img;
+                drawCanvas();
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Функция аккуратного переноса длинного заголовка по строкам
+    function wrapText(text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        let currentY = y;
+
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + ' ';
+            const metrics = ctx.measureText(testLine);
+            if (metrics.width > maxWidth && n > 0) {
+                ctx.fillText(line.trim(), x, currentY);
+                line = words[n] + ' ';
+                currentY += lineHeight;
+            } else {
+                line = testLine;
+            }
+        }
+        ctx.fillText(line.trim(), x, currentY);
+        return currentY;
+    }
+
+    // Отрисовка скруглённого прямоугольника
+    function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
+    function drawCanvas() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const format = document.getElementById('formatSelect').value;
+        const title = document.getElementById('titleInput').value || '';
+        const subtitle = document.getElementById('subInput').value || '';
+
+        // 1. Заливка градиентом
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, bgStart);
+        grad.addColorStop(1, bgEnd);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Декоративное свечение
+        const glow = ctx.createRadialGradient(w * 0.5, h * 0.2, 20, w * 0.5, h * 0.2, w * 0.7);
+        glow.addColorStop(0, 'rgba(246, 220, 122, 0.16)');
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Разметка для горизонтального видео (16:9) и остальных форматов
+        if (format === 'video') {
+            // Текст слева, картинка справа
+            ctx.fillStyle = '#F8FAFC';
+            ctx.font = 'bold 64px sans-serif';
+            ctx.textAlign = 'left';
+            const lastY = wrapText(title, 60, 180, w * 0.48, 76);
+
+            if (subtitle) {
+                ctx.fillStyle = '#F6DC7A';
+                ctx.font = '600 34px sans-serif';
+                wrapText(subtitle, 60, lastY + 70, w * 0.48, 44);
+            }
+
+            drawImageFrame(w * 0.56, 80, w * 0.39, h - 160, 24);
+        } else {
+            // Текст сверху, картинка снизу (RuStore, WB/Ozon, Пост)
+            const titleSize = format === 'rustore' ? 76 : 60;
+            const subSize = format === 'rustore' ? 40 : 32;
+            const topMargin = format === 'rustore' ? 160 : 100;
+
+            ctx.fillStyle = '#F8FAFC';
+            ctx.font = `800 ${titleSize}px sans-serif`;
+            ctx.textAlign = 'center';
+            const lastY = wrapText(title, w / 2, topMargin, w - 120, titleSize * 1.18);
+
+            if (subtitle) {
+                ctx.fillStyle = '#F6DC7A';
+                ctx.font = `600 ${subSize}px sans-serif`;
+                wrapText(subtitle, w / 2, lastY + subSize * 1.6, w - 140, subSize * 1.3);
+            }
+
+            const frameTop = lastY + (subtitle ? subSize * 2.8 : 90);
+            const frameHeight = h - frameTop - 80;
+            const frameWidth = format === 'rustore' ? w * 0.72 : w * 0.78;
+            const frameX = (w - frameWidth) / 2;
+
+            drawImageFrame(frameX, frameTop, frameWidth, frameHeight, 36);
+        }
+
+        // 3. Аккуратный водяной знак студии внизу
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.45)';
+        ctx.font = '600 22px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('✦ iskra-v.ru', w - 35, h - 25);
+    }
+
+    function drawImageFrame(x, y, w, h, radius) {
+        if (h <= 50) return;
+
+        ctx.save();
+        // Тень под рамкой
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 40;
+        ctx.shadowOffsetY = 20;
+
+        roundRect(x, y, w, h, radius);
+        ctx.fillStyle = '#0F172A';
+        ctx.fill();
+        ctx.restore();
+
+        // Отрисовка загруженного фото внутри скруглённой рамки
+        ctx.save();
+        roundRect(x, y, w, h, radius);
+        ctx.clip();
+
+        if (uploadedImg) {
+            const imgRatio = uploadedImg.width / uploadedImg.height;
+            const boxRatio = w / h;
+            let drawW, drawH, drawX, drawY;
+
+            if (imgRatio > boxRatio) {
+                drawH = h;
+                drawW = h * imgRatio;
+                drawX = x - (drawW - w) / 2;
+                drawY = y;
+            } else {
+                drawW = w;
+                drawH = w / imgRatio;
+                drawX = x;
+                drawY = y - (drawH - h) / 2;
+            }
+            ctx.drawImage(uploadedImg, drawX, drawY, drawW, drawH);
+        } else {
+            // Заглушка, пока фото не выбрано
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(x, y, w, h);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 32px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Загрузите фото или скриншот', x + w / 2, y + h / 2);
+        }
+        ctx.restore();
+
+        // Золотисто-голубая рамка по контуру
+        ctx.save();
+        roundRect(x, y, w, h, radius);
+        ctx.strokeStyle = 'rgba(246, 220, 122, 0.5)';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function downloadImage() {
+        const formatKey = document.getElementById('formatSelect').value;
+        const link = document.createElement('a');
+        link.download = `iskra-v-${formats[formatKey].name}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    }
+
+    // Первая отрисовка при открытии страницы
+    drawCanvas();
+</script>
+
+</body>
+</html>
