@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор для RuStore | Студия «Искра-В»</title>
+    <style>
+        :root {
+            --bg-dark: #0F172A;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --gold: #F6DC7A;
+            --blue: #38BDF8;
+            --gradient: linear-gradient(135deg, #F6DC7A 0%, #38BDF8 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0 40px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(246, 220, 122, 0.3);
+            border-radius: 50px;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-v {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: #0F172A;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .btn-generate:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        #result-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .result-header h2 {
+            font-size: 1.3rem;
+            color: var(--blue);
+        }
+
+        .btn-copy {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--blue);
+            border: 1px solid var(--blue);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .btn-copy:hover {
+            background: var(--blue);
+            color: var(--bg-dark);
+        }
+
+        .output-box {
+            background-color: var(--bg-dark);
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+            color: #E2E8F0;
+            margin-bottom: 24px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-top: 4px;
+            accent-color: var(--gold);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .promo-box {
+            background: linear-gradient(135deg, rgba(246, 220, 122, 0.1) 0%, rgba(56, 189, 248, 0.1) 100%);
+            border: 1px solid rgba(246, 220, 122, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .promo-box h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .promo-box p {
+            color: var(--text-main);
+            margin-bottom: 18px;
+            font-size: 0.98rem;
+        }
+
+        .btn-vk {
+            display: inline-block;
+            padding: 12px 26px;
+            background: var(--gradient);
+            color: #0F172A;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-vk:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 30px 0 10px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        footer a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo-badge">
+            <span class="logo-v">✦ V</span>
+            <span>Студия «Искра-В»</span>
+        </div>
+        <h1>Генератор карточки для RuStore</h1>
+        <p class="subtitle">Бесплатный инструмент для Android-разработчиков: подготовьте политику конфиденциальности и чек-лист модерации за 30 секунд.</p>
+    </header>
+
+    <div class="card">
+        <div class="form-group">
+            <label for="appName">Название приложения</label>
+            <input type="text" id="appName" placeholder="Например: СканУм или Мед Учёт">
+        </div>
+
+        <div class="form-group">
+            <label for="devName">Имя разработчика / ИП / Название студии</label>
+            <input type="text" id="devName" placeholder="Например: ИП Иванов И.И. или Студия «Искра-В»">
+        </div>
+
+        <div class="form-group">
+            <label for="appDesc">Краткое описание (что делает приложение?)</label>
+            <textarea id="appDesc" placeholder="Опишите основные функции приложения в 2–3 предложениях..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="collectData">Собирает ли приложение данные пользователей?</label>
+            <select id="collectData">
+                <option value="no">Нет, приложение работает полностью локально (офлайн)</option>
+                <option value="analytics">Да, только обезличенную аналитику и отчёты о сбоях (AppMetrica / Crashlytics)</option>
+                <option value="personal">Да, запрашивает имя, телефон, email или геолокацию</option>
+            </select>
+        </div>
+
+        <button class="btn-generate" onclick="generateDocs()">Сгенерировать материалы ✦</button>
+    </div>
+
+    <div id="result-section" class="card">
+        <div class="result-header">
+            <h2>1. Политика конфиденциальности</h2>
+            <button class="btn-copy" onclick="copyPolicy(this)">Копировать текст</button>
+        </div>
+        <div class="output-box" id="policyOutput"></div>
+
+        <div class="result-header">
+            <h2>2. Чек-лист перед отправкой в RuStore</h2>
+        </div>
+        <ul class="checklist" id="checklistOutput"></ul>
+
+        <div class="promo-box">
+            <h3>Нужно, чтобы приложение скачивали, а не просто прошли модерацию?</h3>
+            <p>Хороший код — это 50% успеха. В Студии «Искра-В» мы создаём продающие иконки, скриншоты с инфографикой, дорабатываем дизайн после ИИ и помогаем с публикацией в RuStore.</p>
+            <a href="https://vk.ru" target="_blank" class="btn-vk">Заказать упаковку в ВК →</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — разработка мобильных приложений, сайтов и дизайн.<br>
+    Наше сообщество ВКонтакте: <a href="https://vk.ru" target="_blank">vk.ru/narodnoe_prilozhenie</a>
+</footer>
+<script>
+    // Обновляем ссылки на группу ВК
+    document.querySelectorAll('a[href="https://vk.ru"]').forEach(link => {
+        link.href = 'https://vk.ru';
+    });
+
+    function generateDocs() {
+        const appName = document.getElementById('appName').value.trim() || '«Моё Приложение»';
+        const devName = document.getElementById('devName').value.trim() || 'Разработчик приложения';
+        const appDesc = document.getElementById('appDesc').value.trim() || 'Полезная утилита для устройств на базе ОС Android.';
+        const collectData = document.getElementById('collectData').value;
+        const currentDate = new Date().toLocaleDateString('ru-RU');
+
+        let dataClause = '';
+        if (collectData === 'no') {
+            dataClause = `2. Сбор и обработка персональных данных\n2.1. Приложение ${appName} работает локально на устройстве Пользователя и НЕ осуществляет сбор, хранение или передачу персональных данных третьим лицам.\n2.2. Все файлы и настройки, создаваемые Пользователем, хранятся исключительно в памяти его устройства.`;
+        } else if (collectData === 'analytics') {
+            dataClause = `2. Сбор и обработка данных\n2.1. Приложение ${appName} не запрашивает фамилию, имя, номер телефона или адрес электронной почты Пользователя.\n2.2. Для улучшения стабильности работы приложение может автоматически собирать обезличенную техническую информацию (модель устройства, версия ОС, отчёты об ошибках и сбоях) с использованием сервисов аналитики.`;
+        } else {
+            dataClause = `2. Сбор и обработка персональных данных\n2.1. Для корректной работы функций Приложения (${appDesc}) Пользователь может добровольно предоставить следующие данные: контактную информацию, данные профиля или геопозицию.\n2.2. Оператор обязуется не передавать полученные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ, и принимать необходимые меры для их защиты.`;
+        }
+
+        const policyText = `ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ПРИЛОЖЕНИЯ «${appName.toUpperCase()}»
+Дата вступления в силу: ${currentDate} г.
+
+1. Общие положения
+1.1. Настоящая Политика конфиденциальности регулирует порядок работы с информацией в мобильном приложении «${appName}» (далее — Приложение), правообладателем которого является ${devName}.
+1.2. Назначение Приложения: ${appDesc}
+1.3. Использование Приложения означает безоговорочное согласие Пользователя с настоящей Политикой.
+
+${dataClause}
+
+3. Разрешения устройства
+3.1. Приложение запрашивает только те системные разрешения Android, которые строго необходимы для выполнения его основного функционала. Пользователь может отозвать разрешения в настройках своего устройства.
+
+4. Заключительные положения
+4.1. Правообладатель оставляет за собой право вносить изменения в настоящую Политику. Актуальная версия всегда доступна на странице Приложения в магазине RuStore.
+
+---
+Сгенерировано бесплатным инструментом Студии «Искра-В» (vk.ru/narodnoe_prilozhenie)`;
+
+        document.getElementById('policyOutput').textContent = policyText;
+
+        const checklistItems = [
+            `Подписанный релизный файл <strong>.aab</strong> или <strong>.apk</strong> (targetSdkVersion не ниже актуальных требований RuStore).`,
+            `Иконка приложения размером <strong>512×512 px</strong> (формат PNG или JPG, без прозрачности и лишнего мелкого текста).`,
+            `От <strong>2 до 8 скриншотов</strong> экрана (вертикальные или горизонтальные, соотношение сторон от 1:2 до 2:1).`,
+            `Краткое описание (до 80 символов) и полное описание (до 4000 символов) для «${appName}» без спама ключевыми словами.`,
+            `Ссылка на размещённую в интернете Политику конфиденциальности (можно опубликовать текст выше на бесплатной странице в ВК, Telegraph или GitHub).`,
+            `Указана корректная возрастная категория (0+, 6+, 12+, 16+ или 18+).`,
+            collectData !== 'no' ? `В описании и внутри приложения явно объяснено, зачем запрашиваются данные или разрешения.` : `Проверено, что приложение корректно запускается и работает без интернета.`
+        ];
+
+        const checklistEl = document.getElementById('checklistOutput');
+        checklistEl.innerHTML = '';
+        checklistItems.forEach((item, index) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<input type="checkbox" id="chk_${index}"><label for="chk_${index}" style="color: var(--text-main); font-weight: 400; margin: 0; cursor: pointer;">${item}</label>`;
+            checklistEl.appendChild(li);
+        });
+
+        const resultSection = document.getElementById('result-section');
+        resultSection.style.display = 'block';
+        resultSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyPolicy(btn) {
+        const text = document.getElementById('policyOutput').textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.textContent;
+            btn.textContent = 'Скопировано! ✓';
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
