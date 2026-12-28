@@ -68,7 +68,7 @@
             align-items: center;
         }
 
-        .nav-links a {
+        .nav-links > a {
             color: var(--text-muted);
             text-decoration: none;
             font-size: 0.95rem;
@@ -76,7 +76,66 @@
             transition: color 0.2s;
         }
 
-        .nav-links a:hover {
+        .nav-links > a:hover {
+            color: var(--gold);
+        }
+
+        /* Выпадающее меню Инструменты */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+
+        .dropdown:hover .dropdown-btn {
+            color: var(--gold);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--card-bg);
+            min-width: 220px;
+            border-radius: 12px;
+            border: 1px solid rgba(246, 220, 122, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.92rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(56, 189, 248, 0.12);
             color: var(--gold);
         }
 
@@ -271,7 +330,7 @@
         }
 
         @media (max-width: 600px) {
-            .nav-links {
+            .nav-links > a {
                 display: none;
             }
             .tool-banner {
@@ -281,80 +340,76 @@
     </style>
 </head>
 <body>
-
 <div class="container">
-    <!-- Шапка с векторным SVG-логотипом «Искра-В» -->
     <nav>
         <a href="index.html" class="brand">
-            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
                 <defs>
-                    <linearGradient id="iskraGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                    <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#F6DC7A"/>
                         <stop offset="100%" stop-color="#38BDF8"/>
                     </linearGradient>
                 </defs>
-                <rect x="2" y="2" width="36" height="36" rx="10" fill="#1E293B" stroke="url(#iskraGrad)" stroke-width="2"/>
-                <path d="M11 12L19 29L27 12" stroke="url(#iskraGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="2" y="2" width="36" height="36" rx="10" fill="#1E293B" stroke="url(#g1)" stroke-width="2"/>
+                <path d="M11 12L19 29L27 12" stroke="url(#g1)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M29 8L30.2 11.8L34 13L30.2 14.2L29 18L27.8 14.2L24 13L27.8 11.8L29 8Z" fill="#F6DC7A"/>
             </svg>
             <span>Студия «Искра-В»</span>
         </a>
         <div class="nav-links">
             <a href="#services">Направления</a>
-            <a href="rustore.html">Инструменты</a>
+            <div class="dropdown">
+                <span class="dropdown-btn">Инструменты ▾</span>
+                <div class="dropdown-content">
+                    <a href="constructor.html">Конструктор карточек</a>
+                    <a href="rustore.html">Генератор RuStore</a>
+                </div>
+            </div>
             <a href="#contacts">Контакты</a>
         </div>
     </nav>
 
-    <!-- Главный экран -->
     <header class="hero">
         <div class="hero-glow"></div>
         <div class="badge">✦ Iskra-V Studio • Разработка и Дизайн</div>
-        <h1>Превращаем идеи и ИИ-наброски в <span class="gradient-text">готовые цифровые продукты</span></h1>
-        <p>Создаём Android-приложения и предоставляем ресурсы для создания и продвижения продукта.</p>
+        <h1>Превращаем идеи в <span class="gradient-text">готовые цифровые продукты</span></h1>
+        <p>Создаём Android-приложения и предоставляем ресурсы для запуска и продвижения.</p>
     </header>
 
-    <!-- Секция направлений -->
     <section id="services">
-        <h2 class="section-title">Направления студии</h2>
-        <p class="section-subtitle">Фокусируемся на том, что умеем лучше всего — нативной разработке под Android и визуальной подаче продуктов.</p>
-
+        <h2 class="section-title">Направления работы</h2>
         <div class="grid">
             <div class="card">
                 <div class="card-icon">📱</div>
-                <h3>Android-разработка</h3>
-                <p>Создание нативных приложений на Kotlin, доработка проектов после ИИ, исправление ошибок, интеграция рекламы (РСЯ) и подготовка к публикации в RuStore.</p>
+                <h3>Android-приложения</h3>
+                <p>Разработка на Kotlin, доработка проектов после ИИ, интеграция рекламы и публикация в RuStore.</p>
                 <span class="tag">Kotlin • RuStore</span>
             </div>
-
             <div class="card">
                 <div class="card-icon">🎨</div>
-                <h3>Дизайн и упаковка</h3>
-                <p>Оформление карточек для магазинов приложений: создание иконок, скриншотов с инфографикой и улучшение пользовательских интерфейсов.</p>
-                <span class="tag">UI/UX • Инфографика</span>
+                <h3>Дизайн и витрина</h3>
+                <p>Создание иконок, скриншотов с инфографикой и улучшение интерфейсов приложений.</p>
+                <span class="tag">UI/UX • Графика</span>
             </div>
         </div>
     </section>
 
-    <!-- Баннер бесплатного инструмента -->
-   <div class="tool-banner">
-        <h2>Бесплатные инструменты для проектов</h2>
-        <p>Создавайте продающие карточки и скриншоты или подготовьте политику конфиденциальности для RuStore за 30 секунд.</p>
+    <div class="tool-banner">
+        <h2>Бесплатные сервисы студии</h2>
+        <p>Оформите скриншоты в конструкторе или подготовьте документы для RuStore.</p>
         <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
             <a href="constructor.html" class="btn-primary">Конструктор карточек ✦</a>
-            <a href="rustore.html" class="btn-primary">Генератор для RuStore →</a>
+            <a href="rustore.html" class="btn-primary">Генератор RuStore →</a>
         </div>
     </div>
 
-    <!-- Подвал -->
     <footer id="contacts">
         <div class="social-links">
-            <a href="https://vk.ru/narodnoe_prilozhenie" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
-            <a href="https://t.me/iskra_v_studio" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
+            <a href="https://vk.ru" target="_blank">ВКонтакте: Народное приложение</a>
+            <a href="https://t.me" target="_blank">Telegram: @iskra_v_studio</a>
         </div>
-        <p>© 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — iskra-v.ru</p>
+        <p>© 2026 Студия «Искра-В» — iskra-v.ru</p>
     </footer>
 </div>
-
 </body>
 </html>
