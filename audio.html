@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студия звука: очистка от шума и обработка голоса | Студия «Искра-В»</title>
+    <style>
+        :root {
+            --bg-dark: #0F172A;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --gold: #F6DC7A;
+            --blue: #38BDF8;
+            --gradient: linear-gradient(135deg, #F6DC7A 0%, #38BDF8 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.5; padding: 20px; min-height: 100vh; }
+        .container { max-width: 1120px; margin: 0 auto; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap; gap: 12px; }
+        .brand { font-weight: 800; font-size: 1.2rem; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header-right { display: flex; align-items: center; gap: 16px; }
+        .pro-btn { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; border: 1px solid var(--gold); background: rgba(246, 220, 122, 0.12); color: var(--gold); }
+        .pro-btn.active { background: var(--gradient); color: #0F172A; border: none; }
+        .back-link { color: var(--blue); text-decoration: none; font-size: 0.95rem; font-weight: 600; }
+
+        .workspace { display: grid; grid-template-columns: 420px 1fr; gap: 26px; align-items: start; }
+        .panel, .player-card { background: var(--card-bg); border-radius: 16px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.08); }
+
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-size: 0.86rem; font-weight: 600; color: var(--gold); }
+        .pro-badge { background: var(--gold); color: #0F172A; font-size: 0.65rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; }
+
+        input[type="file"], input[type="text"] { width: 100%; padding: 10px 12px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.9rem; }
+        input[type="file"] { padding: 8px; cursor: pointer; }
+        input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; background: rgba(15, 23, 42, 0.75); padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.2); margin-bottom: 10px; cursor: pointer; font-size: 0.88rem; }
+        .toggle-row:hover { border-color: var(--blue); }
+
+        .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+        .preset-btn { padding: 10px 8px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.83rem; font-weight: 600; cursor: pointer; text-align: center; }
+        .preset-btn.active { border-color: var(--gold); background: rgba(246, 220, 122, 0.14); color: var(--gold); }
+
+        .btn-primary { width: 100%; padding: 14px; background: var(--gradient); color: #0F172A; font-weight: 800; font-size: 0.96rem; border: none; border-radius: 10px; cursor: pointer; margin-top: 6px; }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .wave-box { background: var(--bg-dark); border-radius: 12px; padding: 14px; border: 1px solid rgba(56, 189, 248, 0.25); margin-bottom: 18px; }
+        canvas { width: 100%; height: 140px; display: block; }
+        .status-text { font-size: 0.88rem; color: var(--blue); margin-bottom: 14px; font-weight: 600; }
+
+        .controls-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+        .btn-play { flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: 1px solid var(--blue); background: rgba(56, 189, 248, 0.15); color: var(--blue); }
+        .btn-play:hover { background: var(--blue); color: #0F172A; }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { background: var(--card-bg); border: 1px solid var(--gold); border-radius: 18px; padding: 28px; max-width: 440px; width: 100%; text-align: center; }
+        .modal-box h3 { color: var(--gold); margin-bottom: 10px; }
+        .modal-box p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
+        .modal-row { display: flex; gap: 8px; margin-bottom: 14px; }
+        .btn-pay-link { display: block; width: 100%; padding: 12px; background: rgba(56, 189, 248, 0.15); border: 1px solid var(--blue); color: var(--blue); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.92rem; margin-bottom: 10px; }
+
+        @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <a href="index.html" class="brand"><span>✦ V</span> Студия «Искра-В» — Студия звука</a>
+        <div class="header-right">
+            <button id="proHeaderBtn" class="pro-btn" onclick="openProModal()">★ PRO-доступ</button>
+            <a href="index.html" class="back-link">← На главную</a>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <div class="panel">
+            <div class="form-group">
+                <label for="audioInput">1. Загрузите аудиофайл (MP3, WAV, OGG, M4A):</label>
+                <input type="file" id="audioInput" accept="audio/*" onchange="handleAudioFile(event)">
+            </div>
+
+            <div class="form-group">
+                <label>2. Очистка и обработка голоса:</label>
+                <div class="toggle-row" onclick="toggleChk('humChk', false)">
+                    <span>Убрать гул и бубнёж (фильтр 85 Гц)</span>
+                    <input type="checkbox" id="humChk" checked style="pointer-events: none;">
+                </div>
+                <div class="toggle-row" onclick="toggleChk('normChk', false)">
+                    <span>Выровнять громкость (Нормализация)</span>
+                    <input type="checkbox" id="normChk" checked style="pointer-events: none;">
+                </div>
+                <div class="toggle-row" onclick="toggleChk('gateChk', true)">
+                    <span>Шумодав пауз (Noise Gate) <span class="pro-badge">PRO</span></span>
+                    <input type="checkbox" id="gateChk" style="pointer-events: none;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>3. Готовые пресеты звучания:</label>
+                <div class="presets-grid">
+                    <button class="preset-btn active" onclick="setPreset('clean', false, this)">🎙️ Чистый голос</button>
+                    <button class="preset-btn" onclick="setPreset('podcast', true, this)">📻 Диктор (PRO)</button>
+                    <button class="preset-btn" onclick="setPreset('radio', true, this)">📡 Рация / Игра (PRO)</button>
+                    <button class="preset-btn" onclick="setPreset('deep', true, this)">🤖 Низкий бас (PRO)</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="gateRange">Порог шумодава (для PRO): <span id="gateVal">2%</span></label>
+                <input type="range" id="gateRange" min="1" max="10" value="2" oninput="updateGateVal(this.value)">
+            </div>
+
+            <button class="btn-primary" id="downloadBtn" onclick="exportWav()" disabled>Скачать обработанный WAV ✦</button>
+        </div>
+
+        <div class="player-card">
+            <div class="status-text" id="statusText">Загрузите аудиофайл слева, чтобы увидеть волну и очистить звук</div>
+
+            <div class="wave-box">
+                <canvas id="waveCanvas" width="700" height="140"></canvas>
+            </div>
+
+            <div class="controls-bar">
+                <button class="btn-play" id="playOrigBtn" onclick="playAudio(false)" disabled>▶ Слушать оригинал</button>
+                <button class="btn-play" id="playProcBtn" onclick="playAudio(true)" disabled>▶ Слушать после очистки ✦</button>
+                <button class="btn-play" id="stopBtn" onclick="stopAudio()" style="flex: 0.5; border-color: var(--text-muted); color: var(--text-muted);">■ Стоп</button>
+            </div>
+
+            <p style="font-size: 0.84rem; color: var(--text-muted);">
+                🔒 <strong>100% приватность:</strong> вся обработка звука происходит локально в памяти вашего браузера. Ваши записи никуда не загружаются.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Окно активации PRO -->
+<div id="proModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>★ PRO-доступ «Искра-В»</h3>
+        <p>Откройте <strong>шумодав пауз (Noise Gate)</strong>, студийный эквалайзер диктора и игровые звуковые эффекты.</p>
+        <a id="payVkLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pay-link">Получить код доступа (VK / ЮKassa — 390 ₽) →</a>
+        <div class="modal-row">
+            <input type="text" id="proCodeInput" placeholder="Введите код доступа">
+            <button class="btn-play" style="flex: 0.4; background: var(--gradient); color: #0F172A; border: none;" onclick="checkProCode()">ОК</button>
+        </div>
+        <button onclick="closeProModal()" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    const vkUrl = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
+    document.getElementById('payVkLink').href = vkUrl;
+
+    let isPro = localStorage.getItem('iskra_pro_active') === 'true';
+    const validCodes = ['ISKRA-PRO-2026', 'ISKRA-VIP', 'NAROD-PRO'];
+
+    function updateProUi() {
+        const btn = document.getElementById('proHeaderBtn');
+        if (isPro) {
+            btn.textContent = '★ PRO Активирован';
+            btn.classList.add('active');
+        } else {
+            btn.textContent = '★ PRO-доступ';
+            btn.classList.remove('active');
+        }
+    }
+
+    function openProModal() { document.getElementById('proModal').style.display = 'flex'; }
+    function closeProModal() { document.getElementById('proModal').style.display = 'none'; }
+
+    function checkProCode() {
+        const val = document.getElementById('proCodeInput').value.trim().toUpperCase();
+        if (validCodes.includes(val)) {
+            isPro = true;
+            localStorage.setItem('iskra_pro_active', 'true');
+            updateProUi();
+            closeProModal();
+            alert('PRO-доступ активирован! Шумодав и дикторские эффекты открыты.');
+        } else {
+            alert('Неверный код доступа.');
+        }
+    }
+
+    let audioCtx = null;
+    let originalBuffer = null;
+    let currentSource = null;
+    let currentPreset = 'clean';
+    let gateThreshold = 0.02;
+    let fileNameBase = 'iskra-audio';
+
+    function toggleChk(id, requiresPro) {
+        if (requiresPro && !isPro) {
+            openProModal();
+            return;
+        }
+        const el = document.getElementById(id);
+        el.checked = !el.checked;
+    }
+
+    function setPreset(preset, requiresPro, btn) {
+        if (requiresPro && !isPro) {
+            openProModal();
+            return;
+        }
+        currentPreset = preset;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function updateGateVal(val) {
+        if (!isPro) {
+            document.getElementById('gateRange').value = 2;
+            openProModal();
+            return;
+        }
+        gateThreshold = val / 100;
+        document.getElementById('gateVal').textContent = val + '%';
+    }
+
+    async function handleAudioFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        stopAudio();
+        fileNameBase = file.name.replace(/\.[^/.]+$/, '');
+        document.getElementById('statusText').textContent = 'Читаем и анализируем звук...';
+
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        const arrayBuffer = await file.arrayBuffer();
+        originalBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+        drawWaveform(originalBuffer);
+        document.getElementById('playOrigBtn').disabled = false;
+        document.getElementById('playProcBtn').disabled = false;
+        document.getElementById('downloadBtn').disabled = false;
+        document.getElementById('statusText').textContent = 'Готово: ' + file.name + ' (' + originalBuffer.duration.toFixed(1) + ' сек)';
+    }
+
+    function drawWaveform(buffer) {
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const data = buffer.getChannelData(0);
+        const step = Math.ceil(data.length / w);
+        const amp = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#F6DC7A');
+        grad.addColorStop(1, '#38BDF8');
+        ctx.fillStyle = grad;
+
+        for (let i = 0; i < w; i++) {
+            let min = 1.0;
+            let max = -1.0;
+            for (let j = 0; j < step; j++) {
+                const datum = data[(i * step) + j];
+                if (datum < min) min = datum;
+                if (datum > max) max = datum;
+            }
+            ctx.fillRect(i, (1 + min) * amp, 1, Math.max(1, (max - min) * amp));
+        }
+    }
+    function stopAudio() {
+        if (currentSource) {
+            try { currentSource.stop(); } catch (e) {}
+            currentSource = null;
+        }
+    }
+
+    async function renderProcessedBuffer() {
+        if (!originalBuffer) return null;
+
+        const channels = originalBuffer.numberOfChannels;
+        const length = originalBuffer.length;
+        const sampleRate = originalBuffer.sampleRate;
+        const offlineCtx = new OfflineAudioContext(channels, length, sampleRate);
+
+        const workingBuffer = offlineCtx.createBuffer(channels, length, sampleRate);
+        const useGate = isPro && document.getElementById('gateChk').checked;
+        const useNorm = document.getElementById('normChk').checked;
+
+        let peak = 0;
+        for (let ch = 0; ch < channels; ch++) {
+            const srcData = originalBuffer.getChannelData(ch);
+            const dstData = workingBuffer.getChannelData(ch);
+
+            for (let i = 0; i < length; i++) {
+                let sample = srcData[i];
+                if (useGate && Math.abs(sample) < gateThreshold) {
+                    sample *= 0.08;
+                }
+                dstData[i] = sample;
+                if (Math.abs(sample) > peak) peak = Math.abs(sample);
+            }
+        }
+
+        if (useNorm && peak > 0.01) {
+            const gainFactor = 0.92 / peak;
+            for (let ch = 0; ch < channels; ch++) {
+                const dstData = workingBuffer.getChannelData(ch);
+                for (let i = 0; i < length; i++) {
+                    dstData[i] = Math.max(-1, Math.min(1, dstData[i] * gainFactor));
+                }
+            }
+        }
+
+        const source = offlineCtx.createBufferSource();
+        source.buffer = workingBuffer;
+        let lastNode = source;
+
+        if (document.getElementById('humChk').checked) {
+            const hpFilter = offlineCtx.createBiquadFilter();
+            hpFilter.type = 'highpass';
+            hpFilter.frequency.value = 85;
+            lastNode.connect(hpFilter);
+            lastNode = hpFilter;
+        }
+
+        if (isPro && currentPreset === 'podcast') {
+            const lowBoost = offlineCtx.createBiquadFilter();
+            lowBoost.type = 'lowshelf';
+            lowBoost.frequency.value = 180;
+            lowBoost.gain.value = 5;
+
+            const clarityBoost = offlineCtx.createBiquadFilter();
+            clarityBoost.type = 'highshelf';
+            clarityBoost.frequency.value = 4500;
+            clarityBoost.gain.value = 4;
+
+            const comp = offlineCtx.createDynamicsCompressor();
+            comp.threshold.value = -20;
+            comp.ratio.value = 4;
+
+            lastNode.connect(lowBoost);
+            lowBoost.connect(clarityBoost);
+            clarityBoost.connect(comp);
+            lastNode = comp;
+        } else if (isPro && currentPreset === 'radio') {
+            const bandPass = offlineCtx.createBiquadFilter();
+            bandPass.type = 'bandpass';
+            bandPass.frequency.value = 1600;
+            bandPass.Q.value = 1.8;
+            lastNode.connect(bandPass);
+            lastNode = bandPass;
+        } else if (isPro && currentPreset === 'deep') {
+            source.playbackRate.value = 0.85;
+        }
+
+        lastNode.connect(offlineCtx.destination);
+        source.start(0);
+        return await offlineCtx.startRendering();
+    }
+
+    async function playAudio(processed) {
+        if (!originalBuffer) return;
+        stopAudio();
+
+        let bufferToPlay = originalBuffer;
+        if (processed) {
+            document.getElementById('statusText').textContent = 'Применяем фильтры...';
+            bufferToPlay = await renderProcessedBuffer();
+            document.getElementById('statusText').textContent = 'Воспроизведение после очистки ✦';
+        } else {
+            document.getElementById('statusText').textContent = 'Воспроизведение оригинала';
+        }
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = bufferToPlay;
+        source.connect(audioCtx.destination);
+        source.start(0);
+        currentSource = source;
+    }
+
+    function bufferToWavBlob(buffer) {
+        const numOfChan = buffer.numberOfChannels;
+        const length = buffer.length * numOfChan * 2 + 44;
+        const out = new ArrayBuffer(length);
+        const view = new DataView(out);
+        let pos = 0;
+
+        function setUint16(data) { view.setUint16(pos, data, true); pos += 2; }
+        function setUint32(data) { view.setUint32(pos, data, true); pos += 4; }
+
+        setUint32(0x46464952);
+        setUint32(length - 8);
+        setUint32(0x45564157);
+        setUint32(0x20746d66);
+        setUint32(16);
+        setUint16(1);
+        setUint16(numOfChan);
+        setUint32(buffer.sampleRate);
+        setUint32(buffer.sampleRate * 2 * numOfChan);
+        setUint16(numOfChan * 2);
+        setUint16(16);
+        setUint32(0x61746164);
+        setUint32(length - pos - 4);
+
+        const channels = [];
+        for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
+
+        let offset = 0;
+        while (pos < length) {
+            for (let i = 0; i < numOfChan; i++) {
+                let sample = Math.max(-1, Math.min(1, channels[i][offset]));
+                sample = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
+                view.setInt16(pos, sample, true);
+                pos += 2;
+            }
+            offset++;
+        }
+        return new Blob([out], { type: 'audio/wav' });
+    }
+
+    async function exportWav() {
+        if (!originalBuffer) return;
+        const btn = document.getElementById('downloadBtn');
+        btn.textContent = 'Сборка WAV...';
+        btn.disabled = true;
+
+        const rendered = await renderProcessedBuffer();
+        const wavBlob = bufferToWavBlob(rendered);
+        const url = URL.createObjectURL(wavBlob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileNameBase + '-iskra-clean.wav';
+        link.click();
+
+        btn.textContent = 'Скачать обработанный WAV ✦';
+        btn.disabled = false;
+    }
+
+    updateProUi();
+</script>
+
+</body>
+</html>
