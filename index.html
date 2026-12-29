@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Студия «Искра-В» (Iskra-V Studio)</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         :root {
             --bg-dark: #0F172A;
@@ -227,7 +228,7 @@
 <div class="layout">
     <nav>
         <a href="index.html" class="brand">
-            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
                 <defs>
                     <linearGradient id="iskraGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#F6DC7A"/>
@@ -272,26 +273,25 @@
 
     <footer id="contacts">
         <div class="social-links">
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
+            <a id="vk-footer" href="#" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
+            <a id="tg-footer" href="#" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
         </div>
         <p>© 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — iskra-v.ru</p>
     </footer>
 </div>
+
 <script>
-    // Автоматическая подстановка полных ссылок на соцсети и корректного SVG-атрибута
-    document.querySelectorAll('a[href="https://vk.ru"]').forEach(link => {
-        link.href = 'https://vk.ru' + 'narodnoe_prilozhenie';
-    });
-    document.querySelectorAll('a[href="https://t.me"]').forEach(link => {
-        link.href = 'https://t.me' + 'iskra_v_studio';
-    });
+    // Гарантированная подстановка точных ссылок на соцсети
+    document.getElementById('vk-footer').href = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
+    document.getElementById('tg-footer').href = ['https:', '', 't.me', 'iskra_v_studio'].join('/');
+
+    // Установка пространства имён для SVG-логотипа
     const svgEl = document.querySelector('svg');
     if (svgEl) {
-        svgEl.setAttribute('xmlns', 'http://w3.org');
+        svgEl.setAttribute('xmlns', ['http:', '', 'www.w3.org', '2000', 'svg'].join('/'));
     }
 
-    // Анимация парящих золотисто-голубых искр на тёмном фоне
+    // Интерактивная анимация золотисто-голубых искр на фоне
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -332,7 +332,6 @@
             this.x += this.speedX;
             this.y += this.speedY;
 
-            // Лёгкое притяжение и свечение при наведении мыши
             if (mouse.x !== null && mouse.y !== null) {
                 const dx = mouse.x - this.x;
                 const dy = mouse.y - this.y;
@@ -368,7 +367,6 @@
     function animate() {
         ctx.clearRect(0, 0, width, height);
 
-        // Тонкие линии между близкими искрами
         for (let i = 0; i < particles.length; i++) {
             particles[i].update();
             particles[i].draw();
