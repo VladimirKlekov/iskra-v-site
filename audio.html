@@ -31,8 +31,8 @@
         .panel, .player-card { background: var(--card-bg); border-radius: 16px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.08); }
 
         .form-group { margin-bottom: 16px; }
-        label { display: block; margin-bottom: 6px; font-size: 0.86rem; font-weight: 600; color: var(--gold); }
-        .pro-badge { background: var(--gold); color: #0F172A; font-size: 0.65rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 4px; vertical-align: middle; }
+        label { display: flex; align-items: center; margin-bottom: 6px; font-size: 0.86rem; font-weight: 600; color: var(--gold); }
+        .pro-badge { background: var(--gold); color: #0F172A; font-size: 0.65rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 6px; }
 
         input[type="file"], input[type="text"] { width: 100%; padding: 10px 12px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.9rem; }
         input[type="file"] { padding: 8px; cursor: pointer; }
@@ -42,8 +42,14 @@
         .toggle-row:hover { border-color: var(--blue); }
 
         .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
-        .preset-btn { padding: 10px 8px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.83rem; font-weight: 600; cursor: pointer; text-align: center; }
+        .preset-btn { position: relative; padding: 10px 8px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.83rem; font-weight: 600; cursor: pointer; text-align: center; }
         .preset-btn.active { border-color: var(--gold); background: rgba(246, 220, 122, 0.14); color: var(--gold); }
+
+        /* Всплывающие подсказки (тултипы) */
+        .tip-wrap { position: relative; display: inline-flex; align-items: center; }
+        .tip-icon { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: rgba(56, 189, 248, 0.2); color: var(--blue); font-size: 0.72rem; font-weight: 800; margin-left: 6px; cursor: help; border: 1px solid rgba(56, 189, 248, 0.45); }
+        .tip-text { visibility: hidden; opacity: 0; position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%); width: 235px; background: #0F172A; color: var(--text-main); border: 1px solid var(--gold); border-radius: 10px; padding: 9px 12px; font-size: 0.78rem; font-weight: 400; line-height: 1.4; text-align: left; z-index: 60; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75); transition: opacity 0.2s; pointer-events: none; }
+        .tip-wrap:hover .tip-text, .preset-btn:hover .tip-text { visibility: visible; opacity: 1; }
 
         .btn-primary { width: 100%; padding: 14px; background: var(--gradient); color: #0F172A; font-weight: 800; font-size: 0.96rem; border: none; border-radius: 10px; cursor: pointer; margin-top: 6px; }
         .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -101,17 +107,35 @@
             </div>
 
             <div class="form-group">
-                <label>3. Готовые пресеты звучания:</label>
+                <label>3. Готовые пресеты звучания (наведите для описания):</label>
                 <div class="presets-grid">
-                    <button class="preset-btn active" onclick="setPreset('clean', false, this)">🎙️ Чистый голос</button>
-                    <button class="preset-btn" onclick="setPreset('podcast', true, this)">📻 Диктор (PRO)</button>
-                    <button class="preset-btn" onclick="setPreset('radio', true, this)">📡 Рация / Игра (PRO)</button>
-                    <button class="preset-btn" onclick="setPreset('deep', true, this)">🤖 Низкий бас (PRO)</button>
+                    <button class="preset-btn active" onclick="setPreset('clean', false, this)">
+                        🎙️ Чистый голос
+                        <span class="tip-text">Естественное звучание голоса без искажений, только базовая очистка от гула и выравнивание громкости.</span>
+                    </button>
+                    <button class="preset-btn" onclick="setPreset('podcast', true, this)">
+                        📻 Диктор (PRO)
+                        <span class="tip-text">Плотный студийный голос: усиливает низкие частоты (180 Гц), добавляет чёткость (4500 Гц) и выравнивает громкость компрессором.</span>
+                    </button>
+                    <button class="preset-btn" onclick="setPreset('radio', true, this)">
+                        📡 Рация / Игра (PRO)
+                        <span class="tip-text">Эффект переговоров по рации или старому телефону (полосовой фильтр 1600 Гц) для озвучки персонажей в играх.</span>
+                    </button>
+                    <button class="preset-btn" onclick="setPreset('deep', true, this)">
+                        🤖 Низкий бас (PRO)
+                        <span class="tip-text">Снижает тон и скорость голоса на 15%, делая его тяжёлым и роботизированным для персонажей или юмора.</span>
+                    </button>
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="gateRange">Порог шумодава (для PRO): <span id="gateVal">2%</span></label>
+                <label for="gateRange">
+                    Порог шумодава (PRO):&nbsp;<span id="gateVal">2%</span>
+                    <span class="tip-wrap">
+                        <span class="tip-icon">?</span>
+                        <span class="tip-text">Уровень громкости, ниже которого звук считается шумом. В паузах между словами приглушает шипение микрофона и гул комнаты.</span>
+                    </span>
+                </label>
                 <input type="range" id="gateRange" min="1" max="10" value="2" oninput="updateGateVal(this.value)">
             </div>
 
@@ -151,7 +175,6 @@
         <button onclick="closeProModal()" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">Закрыть</button>
     </div>
 </div>
-
 <script>
     const vkUrl = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
     document.getElementById('payVkLink').href = vkUrl;
@@ -442,6 +465,7 @@
 
     updateProUi();
 </script>
+<script src="translate.js"></script>
 
 </body>
 </html>
