@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Наши приложения | Студия «Искра-В» (Iskra-V Studio)</title>
+    <title>Наши приложения в RuStore | Студия «Искра-В»</title>
+    <link id="site-favicon" rel="icon" type="image/png" href="">
     <style>
         :root {
             --bg-dark: #0F172A;
@@ -25,17 +26,21 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            line-height: 1.5;
+            line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
         .container {
-            max-width: 1120px;
+            max-width: 1140px;
             margin: 0 auto;
             padding: 0 24px;
             width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         nav {
@@ -43,7 +48,9 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .brand {
@@ -56,7 +63,13 @@
             font-size: 1.2rem;
         }
 
-        .back-link {
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
             color: var(--blue);
             text-decoration: none;
             font-size: 0.95rem;
@@ -64,19 +77,31 @@
             transition: color 0.2s;
         }
 
-        .back-link:hover {
+        .nav-links a:hover {
             color: var(--gold);
         }
 
         .page-header {
             text-align: center;
-            padding: 45px 0 35px;
+            padding: 40px 0 32px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(246, 220, 122, 0.4);
+            color: var(--gold);
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin-bottom: 16px;
         }
 
         h1 {
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            margin-bottom: 10px;
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
             font-weight: 800;
+            margin-bottom: 12px;
         }
 
         .gradient-text {
@@ -87,254 +112,308 @@
 
         .page-header p {
             color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 580px;
+            max-width: 640px;
             margin: 0 auto;
+            font-size: 1.05rem;
         }
 
         .apps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 22px;
-            padding-bottom: 50px;
+            margin-bottom: 48px;
         }
 
         .app-card {
             background: var(--card-bg);
             border-radius: 18px;
-            padding: 26px;
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: transform 0.2s, border-color 0.2s;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
         }
 
         .app-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(246, 220, 122, 0.4);
+            border-color: rgba(246, 220, 122, 0.45);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .app-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
         .app-icon {
-            width: 72px;
-            height: 72px;
-            margin-bottom: 16px;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--bg-dark);
+            border: 1px solid rgba(56, 189, 248, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
         }
 
-        .app-card h2 {
-            font-size: 1.4rem;
+        .app-title h2 {
+            font-size: 1.18rem;
             font-weight: 800;
-            margin-bottom: 8px;
+            color: var(--text-main);
         }
 
-        .app-pill {
-            display: inline-block;
-            padding: 4px 14px;
-            border-radius: 50px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            background: rgba(15, 23, 42, 0.75);
+        .app-tag {
+            font-size: 0.78rem;
+            color: var(--blue);
+            font-weight: 600;
         }
 
-        .app-card p {
+        .app-desc {
             color: var(--text-muted);
             font-size: 0.92rem;
-            margin-bottom: 18px;
-            flex-grow: 1;
+            margin-bottom: 16px;
         }
 
-        .app-link {
-            display: inline-block;
+        .app-features {
+            list-style: none;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.84rem;
+            color: #CBD5E1;
+        }
+
+        .app-features li::before {
+            content: "✦ ";
+            color: var(--gold);
+        }
+
+        .btn-rustore {
+            display: block;
             width: 100%;
-            padding: 10px 16px;
-            border-radius: 10px;
-            background: rgba(56, 189, 248, 0.12);
-            color: var(--blue);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.88rem;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            transition: all 0.2s;
-        }
-
-        .app-link:hover {
+            padding: 12px;
             background: var(--gradient);
             color: #0F172A;
-            border-color: transparent;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.92rem;
+            border-radius: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-rustore:hover {
+            opacity: 0.9;
         }
 
         footer {
-            margin-top: auto;
-            padding: 25px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             text-align: center;
             color: var(--text-muted);
             font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <nav>
-        <a href="index.html" class="brand">
-            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
-                <defs>
-                    <linearGradient id="iskraGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#F6DC7A"/>
-                        <stop offset="100%" stop-color="#38BDF8"/>
-                    </linearGradient>
-                </defs>
-                <rect x="2" y="2" width="36" height="36" rx="10" fill="#1E293B" stroke="url(#iskraGrad)" stroke-width="2"/>
-                <path d="M11 12L19 29L27 12" stroke="url(#iskraGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M29 8L30.2 11.8L34 13L30.2 14.2L29 18L27.8 14.2L24 13L27.8 11.8L29 8Z" fill="#F6DC7A"/>
-            </svg>
-            <span>Студия «Искра-В»</span>
-        </a>
-        <a href="index.html" class="back-link">← На главную</a>
-    </nav>
-
-    <header class="page-header">
-        <h1>Наши <span class="gradient-text">Android-приложения</span></h1>
-        <p>Полезные утилиты, ИИ-помощники и автономные инструменты от Студии «Искра-В».</p>
-    </header>
-
-    <div class="apps-grid">
-        <!-- 1. Вызов помощи -->
-        <div class="app-card">
-            <div class="app-icon">
-                <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-                    <circle cx="36" cy="36" r="34" fill="#DC2626"/>
-                    <path d="M36 21V51M21 36H51" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <h2>Вызов помощи</h2>
-            <span class="app-pill" style="border: 1px solid #DC2626; color: #FCA5A5;">Тревожная кнопка по Wi-Fi</span>
-            <p>Экстренный вызов родных или медперсонала в один клик или кнопкой громкости в локальной сети Wi-Fi без интернета и сим-карты.</p>
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="app-link">Подробнее в ВК →</a>
-        </div>
-
-        <!-- 2. СканУм -->
-        <div class="app-card">
-            <div class="app-icon">
-                <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-                    <rect width="72" height="72" rx="18" fill="#0D9488"/>
-                    <path d="M22 29V22H29M43 22H50V29M50 43V50H43M29 50H22V43" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M36 26L38.5 33.5L46 36L38.5 38.5L36 46L33.5 38.5L26 36L33.5 33.5L36 26Z" fill="#FFFFFF"/>
-                </svg>
-            </div>
-            <h2>СканУм</h2>
-            <span class="app-pill" style="border: 1px solid #10B981; color: #6EE7B7;">Умный ИИ-репетитор</span>
-            <p>Пошаговый разбор задач, краткие конспекты параграфов и мини-тесты по одной фотографии учебника или тетради.</p>
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="app-link">Подробнее в ВК →</a>
-        </div>
-
-        <!-- 3. ScanDoc -->
-        <div class="app-card">
-            <div class="app-icon">
-                <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-                    <rect width="72" height="72" rx="18" fill="#0284C7"/>
-                    <path d="M24 18H40L48 26V54H24V18Z" fill="#FFFFFF"/>
-                    <path d="M29 30H43M29 37H43M29 44H37" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="16" y1="36" x2="56" y2="36" stroke="#7DD3FC" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <h2>ScanDoc</h2>
-            <span class="app-pill" style="border: 1px solid #0284C7; color: #7DD3FC;">Сканер документов</span>
-            <p>Оцифровка бумаг в PDF и JPG, умное сжатие файлов для Госуслуг, защита водяным знаком и офлайн-архив на телефоне.</p>
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="app-link">Подробнее в ВК →</a>
-        </div>
-
-        <!-- 4. Мед учёт -->
-        <div class="app-card">
-            <div class="app-icon">
-                <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-                    <rect width="72" height="72" rx="18" fill="#D97706"/>
-                    <path d="M16 37H25L30 24L39 48L44 37H56" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-            <h2>Мед учёт</h2>
-            <span class="app-pill" style="border: 1px solid #D97706; color: #FCD34D;">Контроль здоровья</span>
-            <p>Домашний дневник давления, пульса и напоминания о приёме лекарств для всей семьи без регистрации и облака.</p>
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="app-link">Подробнее в ВК →</a>
-        </div>
-        <!-- 5. Бункер -->
-        <div class="app-card">
-            <div class="app-icon">
-                <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-                    <rect width="72" height="72" rx="18" fill="#18181B" stroke="#334155" stroke-width="2"/>
-                    <path d="M36 15L53 22V36C53 47 45 55 36 58C27 55 19 47 19 36V22L36 15Z" fill="#0F172A" stroke="#CBD5E1" stroke-width="3"/>
-                    <circle cx="36" cy="33" r="4.5" fill="#F97316"/>
-                    <path d="M33.5 36L32 45H40L38.5 36H33.5Z" fill="#F97316"/>
-                </svg>
-            </div>
-            <h2>Бункер</h2>
-            <span class="app-pill" style="border: 1px solid #38BDF8; color: #7DD3FC;">Офлайн-менеджер паролей</span>
-            <p>Автономный сейф для паролей с шифрованием SQLCipher, мастер-PIN-кодом, автоочисткой буфера обмена и полным отсутствием сети.</p>
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="app-link">Подробнее в ВК →</a>
-        </div>
-
-        <!-- 6. Говорун -->
-        <div class="app-card">
-            <div class="app-icon">
-                <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+    <div>
+        <nav>
+            <a href="index.html" class="brand">
+                <svg id="brand-logo" width="36" height="36" viewBox="0 0 40 40" fill="none">
                     <defs>
-                        <linearGradient id="govGrad" x1="14" y1="14" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                        <linearGradient id="iskraGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="#F6DC7A"/>
                             <stop offset="100%" stop-color="#38BDF8"/>
                         </linearGradient>
                     </defs>
-                    <rect width="72" height="72" rx="18" fill="#18181B" stroke="#334155" stroke-width="2"/>
-                    <path d="M36 18C24.95 18 16 25.6 16 35C16 39.2 17.8 43 20.8 46L18 54L27.2 50.6C29.9 51.5 32.9 52 36 52C47.05 52 56 44.4 56 35C56 25.6 47.05 18 36 18Z" stroke="url(#govGrad)" stroke-width="3.5" stroke-linejoin="round"/>
-                    <path d="M29 30L36 42L43 30" stroke="url(#govGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M51 14L52.5 18.5L57 20L52.5 21.5L51 26L49.5 21.5L45 20L49.5 18.5L51 14Z" fill="#F6DC7A"/>
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#1E293B" stroke="url(#iskraGrad)" stroke-width="2"/>
+                    <path d="M11 12L19 29L27 12" stroke="url(#iskraGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M29 8L30.2 11.8L34 13L30.2 14.2L29 18L27.8 14.2L24 13L27.8 11.8L29 8Z" fill="#F6DC7A"/>
                 </svg>
-            </div>
-            <h2>Говорун</h2>
-            <span class="app-pill" style="border: 1px solid #38BDF8; color: #7DD3FC;">Языковая песочница</span>
-            <p>Живая разговорная практика на 21 языке с ИИ-собеседником по жизненным сценариям, мягкой работой над ошибками и озвучкой фраз.</p>
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="app-link">Подробнее в ВК →</a>
-        </div>
+                <span>Студия «Искра-В»</span>
+            </a>
 
-        <!-- 7. FP VK -->
-        <div class="app-card">
-            <div class="app-icon">
-                <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-                    <rect width="72" height="72" rx="18" fill="#18181B" stroke="#334155" stroke-width="2"/>
-                    <path d="M16 24V16H24M48 16H56V24M56 48V56H48M24 56H16V48" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <text x="36" y="42" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="18" fill="#FFFFFF">FP<tspan fill="#EA580C">VK</tspan></text>
-                </svg>
+            <div class="nav-links">
+                <a href="index.html">← На главную</a>
             </div>
-            <h2>FP VK</h2>
-            <span class="app-pill" style="border: 1px solid #EA580C; color: #FDBA74;">Диагностика FPV-дронов</span>
-            <p>Полевая настройка и 3D-телеметрия дронов Betaflight по кабелю USB OTG, контроль напряжения АКБ и переключение частот VTX.</p>
-            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="app-link">Подробнее в ВК →</a>
-        </div>
+        </nav>
+
+        <header class="page-header">
+            <div class="badge">📱 Каталог RuStore • Локальная работа и приватность</div>
+            <h1>Наши <span class="gradient-text">Android-приложения</span></h1>
+            <p>Создаём полезные, быстрые и понятные утилиты для повседневных задач. Все данные хранятся строго на вашем устройстве.</p>
+        </header>
+
+        <main class="apps-grid">
+            <!-- Карточка 1: Вызов помощи -->
+            <article class="app-card">
+                <div>
+                    <div class="app-top">
+                        <div class="app-icon">🔔</div>
+                        <div class="app-title">
+                            <h2>Вызов помощи</h2>
+                            <span class="app-tag">CallHelp • Забота о близких</span>
+                        </div>
+                    </div>
+                    <p class="app-desc">Тревожная кнопка и громкий вызов для пожилых родственников или людей, которым требуется быстрый уход дома по Wi-Fi или SMS.</p>
+                    <ul class="app-features">
+                        <li>Крупная кнопка вызова на весь экран</li>
+                        <li>Мгновенный сигнал в домашней сети</li>
+                        <li>Работает без регистрации и облаков</li>
+                    </ul>
+                </div>
+                <a id="link-callhelp" href="#" target="_blank" rel="noopener noreferrer" class="btn-rustore">Открыть в RuStore →</a>
+            </article>
+
+            <!-- Карточка 2: ScanDoc -->
+            <article class="app-card">
+                <div>
+                    <div class="app-top">
+                        <div class="app-icon">📄</div>
+                        <div class="app-title">
+                            <h2>ScanDoc</h2>
+                            <span class="app-tag">Сканер документов и PDF</span>
+                        </div>
+                    </div>
+                    <p class="app-desc">Карманный сканер для быстрой оцифровки паспортов, чеков, договоров и квитанций с автоматическим выравниванием краёв.</p>
+                    <ul class="app-features">
+                        <li>Улучшение читаемости текста</li>
+                        <li>Сборка многостраничных PDF</li>
+                        <li>Локальное хранение архива</li>
+                    </ul>
+                </div>
+                <a id="link-scandoc" href="#" target="_blank" rel="noopener noreferrer" class="btn-rustore">Открыть в RuStore →</a>
+            </article>
+
+            <!-- Карточка 3: СканУм -->
+            <article class="app-card">
+                <div>
+                    <div class="app-top">
+                        <div class="app-icon">🧠</div>
+                        <div class="app-title">
+                            <h2>СканУм</h2>
+                            <span class="app-tag">Офлайн распознавание текста</span>
+                        </div>
+                    </div>
+                    <p class="app-desc">Умное извлечение печатного текста с фотографий, книг и экранов прямо на смартфоне без отправки данных в интернет.</p>
+                    <ul class="app-features">
+                        <li>Распознавание кириллицы и латиницы</li>
+                        <li>Работает полностью без интернета</li>
+                        <li>Копирование и отправка в 1 клик</li>
+                    </ul>
+                </div>
+                <a id="link-scanum" href="#" target="_blank" rel="noopener noreferrer" class="btn-rustore">Открыть в RuStore →</a>
+            </article>
+
+            <!-- Карточка 4: Мед Учёт -->
+            <article class="app-card">
+                <div>
+                    <div class="app-top">
+                        <div class="app-icon">💊</div>
+                        <div class="app-title">
+                            <h2>Мед Учёт</h2>
+                            <span class="app-tag">Дневник здоровья и приёма</span>
+                        </div>
+                    </div>
+                    <p class="app-desc">Удобный контроль давления, пульса, температуры и графика приёма лекарств с наглядной историей для врача.</p>
+                    <ul class="app-features">
+                        <li>Напоминания о приёме препаратов</li>
+                        <li>Учёт показателей всей семьи</li>
+                        <li>Конфиденциальное хранение в телефоне</li>
+                    </ul>
+                </div>
+                <a id="link-med" href="#" target="_blank" rel="noopener noreferrer" class="btn-rustore">Открыть в RuStore →</a>
+            </article>
+        </main>
     </div>
 
-    <footer>
-        © 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — iskra-v.ru
+    <footer id="contacts">
+        <div class="social-links">
+            <a id="vk-footer" href="#" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
+            <a id="tg-footer" href="#" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
+            <a href="mailto:a.vk.company@yandex.ru">Почта: a.vk.company@yandex.ru</a>
+        </div>
+        <p>© 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — iskra-v.ru</p>
     </footer>
 </div>
-
 <script>
-    // Автоматическая подстановка полной ссылки на сообщество ВКонтакте во все кнопки карточек
-    document.querySelectorAll('.app-link').forEach(link => {
-        link.href = 'https://vk.ru' + 'narodnoe_prilozhenie';
-    });
-    document.querySelectorAll('svg').forEach(svg => {
-        if (!svg.getAttribute('xmlns')) {
-            svg.setAttribute('xmlns', 'http://w3.org');
-        }
-    });
+    // 1. Установка пространства имён для SVG-логотипа
+    const logoSvg = document.getElementById('brand-logo');
+    if (logoSvg) {
+        logoSvg.setAttribute('xmlns', ['http:', '', 'www.w3.org', '2000', 'svg'].join('/'));
+    }
+
+    // 2. Установка ссылок на соцсети и RuStore
+    document.getElementById('vk-footer').href = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
+    document.getElementById('tg-footer').href = ['https:', '', 't.me', 'iskra_v_studio'].join('/');
+
+    const rustoreBase = ['https:', '', 'www.rustore.ru', 'catalog'].join('/');
+    document.getElementById('link-callhelp').href = rustoreBase;
+    document.getElementById('link-scandoc').href = rustoreBase;
+    document.getElementById('link-scanum').href = rustoreBase;
+    document.getElementById('link-med').href = rustoreBase;
+
+    // 3. Генерация и установка PNG-иконки во вкладку браузера
+    (function() {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const g = c.getContext('2d');
+
+        g.fillStyle = '#0F172A';
+        g.fillRect(0, 0, 64, 64);
+
+        const grad = g.createLinearGradient(0, 0, 64, 64);
+        grad.addColorStop(0, '#F6DC7A');
+        grad.addColorStop(1, '#38BDF8');
+
+        g.strokeStyle = grad;
+        g.lineWidth = 8;
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        g.beginPath();
+        g.moveTo(16, 18);
+        g.lineTo(30, 48);
+        g.lineTo(44, 18);
+        g.stroke();
+
+        g.fillStyle = '#F6DC7A';
+        g.beginPath();
+        g.arc(48, 18, 6, 0, Math.PI * 2);
+        g.fill();
+
+        const link = document.getElementById('site-favicon');
+        if (link) link.href = c.toDataURL('image/png');
+    })();
 </script>
+<script src="translate.js"></script>
 
 </body>
 </html>
