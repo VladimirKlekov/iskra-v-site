@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Студия «Искра-В» (Iskra-V Studio)</title>
-    <link id="site-favicon" rel="icon" type="image/png" href="">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='40' y2='40' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F6DC7A'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='%230F172A'/%3E%3Cpath d='M11 12L19 29L27 12' stroke='url(%23g)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M29 7L30.5 11.5L35 13L30.5 14.5L29 19L27.5 14.5L23 13L27.5 11.5L29 7Z' fill='%23F6DC7A'/%3E%3C/svg%3E">
     <style>
         :root {
             --bg-dark: #0F172A;
@@ -103,7 +103,7 @@
             right: 0;
             background-color: rgba(30, 41, 59, 0.96);
             backdrop-filter: blur(10px);
-            min-width: 230px;
+            min-width: 245px;
             border-radius: 12px;
             border: 1px solid rgba(246, 220, 122, 0.35);
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
@@ -228,7 +228,7 @@
 <div class="layout">
     <nav>
         <a href="index.html" class="brand">
-            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
                 <defs>
                     <linearGradient id="iskraGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
                         <stop offset="0%" stop-color="#F6DC7A"/>
@@ -247,7 +247,7 @@
                 <span class="dropdown-btn">Направления ▾</span>
                 <div class="dropdown-content">
                     <a href="apps.html">📱 Android-приложения</a>
-                    <a href="constructor.html">🎨 Дизайн и витрина</a>
+                    <a href="constructor.html">🎨 Витрина и инфографика</a>
                     <a href="#soon" onclick="return false;" style="color: var(--text-muted); cursor: default;">⏳ Скоро добавим...</a>
                 </div>
             </div>
@@ -255,8 +255,9 @@
             <div class="dropdown">
                 <span class="dropdown-btn">Инструменты ▾</span>
                 <div class="dropdown-content">
-                    <a href="constructor.html">🎨 Конструктор карточек</a>
-                    <a href="rustore.html">📄 Генератор RuStore</a>
+                    <a href="constructor.html">🎨 Витрина (RuStore / WB)</a>
+                    <a href="icons.html">🧩 Иконки и XML для Android</a>
+                    <a href="rustore.html">📄 Подготовка к релизу RuStore</a>
                 </div>
             </div>
 
@@ -273,62 +274,14 @@
 
     <footer id="contacts">
         <div class="social-links">
-            <a id="vk-footer" href="https://vk.ru" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
-            <a id="tg-footer" href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
+            <a href="https://vk.ru" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
         </div>
         <p>© 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — iskra-v.ru</p>
     </footer>
 </div>
 
 <script>
-    // 1. Генерация и установка PNG-иконки во вкладку браузера
-    (function() {
-        const c = document.createElement('canvas');
-        c.width = 64;
-        c.height = 64;
-        const g = c.getContext('2d');
-
-        g.fillStyle = '#0F172A';
-        g.beginPath();
-        if (g.roundRect) {
-            g.roundRect(0, 0, 64, 64, 16);
-        } else {
-            g.rect(0, 0, 64, 64);
-        }
-        g.fill();
-
-        const grad = g.createLinearGradient(0, 0, 64, 64);
-        grad.addColorStop(0, '#F6DC7A');
-        grad.addColorStop(1, '#38BDF8');
-
-        g.strokeStyle = grad;
-        g.lineWidth = 7;
-        g.lineCap = 'round';
-        g.lineJoin = 'round';
-        g.beginPath();
-        g.moveTo(16, 20);
-        g.lineTo(30, 46);
-        g.lineTo(44, 20);
-        g.stroke();
-
-        g.fillStyle = '#F6DC7A';
-        g.beginPath();
-        g.moveTo(47, 10);
-        g.lineTo(49.5, 17.5);
-        g.lineTo(57, 20);
-        g.lineTo(49.5, 22.5);
-        g.lineTo(47, 30);
-        g.lineTo(44.5, 22.5);
-        g.lineTo(37, 20);
-        g.lineTo(44.5, 17.5);
-        g.closePath();
-        g.fill();
-
-        const link = document.getElementById('site-favicon');
-        if (link) link.href = c.toDataURL('image/png');
-    })();
-
-    // 2. Интерактивная анимация золотисто-голубых искр на фоне
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
