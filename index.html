@@ -273,25 +273,62 @@
 
     <footer id="contacts">
         <div class="social-links">
-            <a id="vk-footer" href="#" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
-            <a id="tg-footer" href="#" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
+            <a id="vk-footer" href="https://vk.ru" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
+            <a id="tg-footer" href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
         </div>
         <p>© 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — iskra-v.ru</p>
     </footer>
 </div>
 
 <script>
-    // Гарантированная подстановка точных ссылок на соцсети
-    document.getElementById('vk-footer').href = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
-    document.getElementById('tg-footer').href = ['https:', '', 't.me', 'iskra_v_studio'].join('/');
+    // 1. Генерация и установка PNG-иконки во вкладку браузера
+    (function() {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const g = c.getContext('2d');
 
-    // Установка пространства имён для SVG-логотипа
-    const svgEl = document.querySelector('svg');
-    if (svgEl) {
-        svgEl.setAttribute('xmlns', ['http:', '', 'www.w3.org', '2000', 'svg'].join('/'));
-    }
+        g.fillStyle = '#0F172A';
+        g.beginPath();
+        if (g.roundRect) {
+            g.roundRect(0, 0, 64, 64, 16);
+        } else {
+            g.rect(0, 0, 64, 64);
+        }
+        g.fill();
 
-    // Интерактивная анимация золотисто-голубых искр на фоне
+        const grad = g.createLinearGradient(0, 0, 64, 64);
+        grad.addColorStop(0, '#F6DC7A');
+        grad.addColorStop(1, '#38BDF8');
+
+        g.strokeStyle = grad;
+        g.lineWidth = 7;
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        g.beginPath();
+        g.moveTo(16, 20);
+        g.lineTo(30, 46);
+        g.lineTo(44, 20);
+        g.stroke();
+
+        g.fillStyle = '#F6DC7A';
+        g.beginPath();
+        g.moveTo(47, 10);
+        g.lineTo(49.5, 17.5);
+        g.lineTo(57, 20);
+        g.lineTo(49.5, 22.5);
+        g.lineTo(47, 30);
+        g.lineTo(44.5, 22.5);
+        g.lineTo(37, 20);
+        g.lineTo(44.5, 17.5);
+        g.closePath();
+        g.fill();
+
+        const link = document.getElementById('site-favicon');
+        if (link) link.href = c.toDataURL('image/png');
+    })();
+
+    // 2. Интерактивная анимация золотисто-голубых искр на фоне
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
