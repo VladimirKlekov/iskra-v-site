@@ -30,7 +30,7 @@
         .workspace { display: grid; grid-template-columns: 430px 1fr; gap: 26px; align-items: start; }
         .panel { background: var(--card-bg); border-radius: 16px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.08); max-height: 86vh; overflow-y: auto; }
         .templates-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-        .tpl-btn { padding: 9px 6px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--text-main); border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .tpl-btn { padding: 9px 6px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--text-main); border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
         .tpl-btn:hover { border-color: var(--gold); background: rgba(246, 220, 122, 0.1); }
 
         .form-group { margin-bottom: 14px; }
@@ -67,8 +67,7 @@
         @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .panel { max-height: none; } .preview-area { position: static; } }
     </style>
 </head>
-
-    <body>
+<body>
 
 <div class="container">
     <header>
@@ -405,7 +404,6 @@
         };
         reader.readAsDataURL(file);
     }
-
     function wrapText(text, x, y, maxWidth, lineHeight) {
         const words = text.split(' ');
         let line = '';
@@ -601,7 +599,6 @@
             ctx.fillText('✦ iskra-v.ru', w - 30, h - 22);
         }
     }
-
     function drawImageFrame(x, y, w, h, style) {
         if (h <= 60) return;
         const is3D = (style === '3d' && isPro);
@@ -622,7 +619,6 @@
             ctx.transform(scaleX, skewY, 0, 0.96, 0, 0);
             ctx.translate(-cx, -cy);
 
-            // Объёмная 3D-грань корпуса
             const depthX = tiltAngle < 0 ? 18 : -18;
             roundRect(x + depthX, y + 12, w, h, radius);
             ctx.fillStyle = '#334155';
@@ -669,7 +665,6 @@
             ctx.fillText('Загрузите скрин или фото', innerX + innerW / 2, innerY + innerH / 2);
         }
 
-        // Стеклянный блик в 3D-режиме
         if (is3D) {
             const glare = ctx.createLinearGradient(innerX, innerY, innerX + innerW, innerY + innerH);
             glare.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
@@ -681,25 +676,33 @@
 
         if (isPhone) {
             const islandW = w * 0.28;
-roundRect(x + w / 2 - islandW / 2, y + bezel + 12, islandW, 20, 10);
-ctx.fillStyle = '#090D16';
-ctx.fill();
-}
-roundRect(x, y, w, h, radius);
-ctx.strokeStyle = is3D ? 'rgba(246, 220, 122, 0.85)' : 'rgba(246, 220, 122, 0.45)';
-ctx.lineWidth = is3D ? 6 : 4;
-ctx.stroke();
-ctx.restore();
-}
-function downloadImage() {
-const formatKey = document.getElementById('formatSelect').value;
-const link = document.createElement('a');
-link.download = 'iskra-v-' + formats[formatKey].name + '.png';
-link.href = canvas.toDataURL('image/png');
-link.click();
-if (!isPro) {
-setTimeout(() => { openProModal(); }, 600);
-}
-}
-updateProUi();
-drawCanvas();
+            roundRect(x + w / 2 - islandW / 2, y + bezel + 12, islandW, 20, 10);
+            ctx.fillStyle = '#090D16';
+            ctx.fill();
+        }
+
+        roundRect(x, y, w, h, radius);
+        ctx.strokeStyle = is3D ? 'rgba(246, 220, 122, 0.85)' : 'rgba(246, 220, 122, 0.45)';
+        ctx.lineWidth = is3D ? 6 : 4;
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    function downloadImage() {
+        const formatKey = document.getElementById('formatSelect').value;
+        const link = document.createElement('a');
+        link.download = 'iskra-v-' + formats[formatKey].name + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        if (!isPro) {
+            setTimeout(() => { openProModal(); }, 600);
+        }
+    }
+
+    updateProUi();
+    drawCanvas();
+</script>
+
+</body>
+</html>
