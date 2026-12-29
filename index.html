@@ -84,6 +84,7 @@
             cursor: pointer;
             padding: 8px 0;
             transition: color 0.2s;
+            white-space: nowrap;
         }
 
         .nav-links > a:hover,
@@ -100,13 +101,14 @@
             display: none;
             position: absolute;
             top: 100%;
-            right: 0;
-            background-color: rgba(30, 41, 59, 0.96);
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(30, 41, 59, 0.98);
             backdrop-filter: blur(10px);
-            min-width: 245px;
+            width: 265px;
             border-radius: 12px;
             border: 1px solid rgba(246, 220, 122, 0.35);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
             z-index: 100;
             overflow: hidden;
         }
@@ -116,12 +118,16 @@
         }
 
         .dropdown-content a {
-            display: block;
-            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 13px 18px;
             color: var(--text-main);
             text-decoration: none;
             font-size: 0.92rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             transition: background 0.2s, color 0.2s;
         }
 
@@ -130,8 +136,28 @@
         }
 
         .dropdown-content a:hover {
-            background-color: rgba(56, 189, 248, 0.15);
+            background-color: rgba(56, 189, 248, 0.16);
             color: var(--gold);
+        }
+
+        .pro-nav-btn {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid var(--gold);
+            background: rgba(246, 220, 122, 0.12);
+            color: var(--gold);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .pro-nav-btn:hover,
+        .pro-nav-btn.active {
+            background: var(--gradient);
+            color: #0F172A;
+            border-color: transparent;
         }
 
         .hero {
@@ -173,7 +199,7 @@
         }
 
         footer {
-            padding: 20px 0;
+            padding: 18px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.07);
             text-align: center;
             color: var(--text-muted);
@@ -199,7 +225,95 @@
             text-decoration: underline;
         }
 
-        @media (max-width: 700px) {
+        /* Модальное окно PRO */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 18px;
+            padding: 28px;
+            max-width: 470px;
+            width: 100%;
+            text-align: left;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-box h3 {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .pro-perks {
+            list-style: none;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .pro-perks li {
+            background: rgba(15, 23, 42, 0.65);
+            padding: 10px 14px;
+            border-radius: 10px;
+            border-left: 3px solid var(--blue);
+        }
+
+        .btn-pay-link {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            background: var(--gradient);
+            color: #0F172A;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .modal-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .modal-row input {
+            flex: 1;
+            padding: 10px 12px;
+            background: var(--bg-dark);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 9px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .btn-ok {
+            padding: 10px 18px;
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            border-radius: 9px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 720px) {
             html, body {
                 height: auto;
                 min-height: 100vh;
@@ -244,25 +358,18 @@
 
         <div class="nav-links">
             <div class="dropdown">
-                <span class="dropdown-btn">Направления ▾</span>
-                <div class="dropdown-content">
-                    <a href="apps.html">📱 Android-приложения</a>
-                    <a href="constructor.html">🎨 Витрина и инфографика</a>
-                    <a href="#soon" onclick="return false;" style="color: var(--text-muted); cursor: default;">⏳ Скоро добавим...</a>
-                </div>
-            </div>
-
-            <div class="dropdown">
                 <span class="dropdown-btn">Инструменты ▾</span>
                 <div class="dropdown-content">
-                    <a href="constructor.html">🎨 Витрина (RuStore / WB)</a>
-                    <a href="icons.html">🧩 Иконки и XML для Android</a>
-                    <a href="rustore.html">📄 Подготовка к релизу RuStore</a>
+                    <a href="constructor.html">🎨 Создать обложку</a>
+                    <a href="icons.html">🧩 Создать иконки и XML</a>
+                    <a href="audio.html">🎙️ Студия звука</a>
+                    <a href="rustore.html">✅ Чек-лист RuStore</a>
                 </div>
             </div>
 
             <a href="apps.html">Наши приложения</a>
             <a href="#contacts">Контакты</a>
+            <button id="proHeaderBtn" class="pro-nav-btn" onclick="openProModal()">★ PRO</button>
         </div>
     </nav>
 
@@ -276,21 +383,84 @@
         <div class="social-links">
             <a id="vk-footer" href="#" target="_blank" rel="noopener noreferrer">ВКонтакте: Народное приложение</a>
             <a id="tg-footer" href="#" target="_blank" rel="noopener noreferrer">Telegram: @iskra_v_studio</a>
+            <a href="mailto:a.vk.company@yandex.ru">Почта: a.vk.company@yandex.ru</a>
         </div>
         <p>© 2026 <strong>Студия «Искра-В» (Iskra-V Studio)</strong> — iskra-v.ru</p>
     </footer>
 </div>
 
+<!-- Модальное окно PRO с описанием преимуществ -->
+<div id="proModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>★ Единый PRO-доступ «Искра-В»</h3>
+        <ul class="pro-perks">
+            <li><strong>🎨 Создать обложку:</strong> объёмный 3D-наклон смартфона, премиум-градиенты, загрузка логотипа и скачивание без водяного знака.</li>
+            <li><strong>🧩 Иконки и XML:</strong> выгрузка чистых брендовых логотипов 512×512 PNG для витрины RuStore без водяного знака.</li>
+            <li><strong>🎙️ Студия звука:</strong> умный шумодав пауз (Noise Gate), дикторский эквалайзер и игровые голосовые эффекты.</li>
+            <li><strong>⚡ Один ключ на весь сайт:</strong> активируется один раз и работает во всех инструментах студии.</li>
+        </ul>
+        <a id="payVkLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pay-link">Получить код доступа (390 ₽) →</a>
+        <div class="modal-row">
+            <input type="text" id="proCodeInput" placeholder="Введите ваш PRO-код">
+            <button class="btn-ok" onclick="checkProCode()">ОК</button>
+        </div>
+        <div style="text-align: center;">
+            <button onclick="closeProModal()" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.9rem;">Закрыть окно</button>
+        </div>
+    </div>
+</div>
 <script>
-    // 1. Установка полных ссылок на соцсети и корректного пространства имён SVG
-    document.getElementById('vk-footer').href = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
-    document.getElementById('tg-footer').href = ['https:', '', 't.me', 'iskra_v_studio'].join('/');
+    // 1. Установка точных ссылок на соцсети и пространство имён SVG
+    const vkGroupUrl = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
+    const tgChannelUrl = ['https:', '', 't.me', 'iskra_v_studio'].join('/');
+    document.getElementById('vk-footer').href = vkGroupUrl;
+    document.getElementById('payVkLink').href = vkGroupUrl;
+    document.getElementById('tg-footer').href = tgChannelUrl;
+
     const logoSvg = document.querySelector('svg');
     if (logoSvg) {
         logoSvg.setAttribute('xmlns', ['http:', '', 'www.w3.org', '2000', 'svg'].join('/'));
     }
 
-    // 2. Генерация и установка PNG-иконки во вкладку браузера
+    // 2. Единый PRO-доступ на весь сайт
+    let isPro = localStorage.getItem('iskra_pro_active') === 'true';
+    const validCodes = ['ISKRA-PRO-2026', 'ISKRA-VIP', 'NAROD-PRO'];
+
+    function updateProUi() {
+        const btn = document.getElementById('proHeaderBtn');
+        if (isPro) {
+            btn.textContent = '★ PRO Активен';
+            btn.classList.add('active');
+        } else {
+            btn.textContent = '★ PRO';
+            btn.classList.remove('active');
+        }
+    }
+
+    function openProModal() {
+        document.getElementById('proModal').style.display = 'flex';
+    }
+
+    function closeProModal() {
+        document.getElementById('proModal').style.display = 'none';
+    }
+
+    function checkProCode() {
+        const val = document.getElementById('proCodeInput').value.trim().toUpperCase();
+        if (validCodes.includes(val)) {
+            isPro = true;
+            localStorage.setItem('iskra_pro_active', 'true');
+            updateProUi();
+            closeProModal();
+            alert('PRO-доступ успешно активирован для всех инструментов студии!');
+        } else {
+            alert('Неверный код доступа. Проверьте правильность ввода.');
+        }
+    }
+
+    updateProUi();
+
+    // 3. Генерация и установка PNG-иконки во вкладку браузера
     (function() {
         const c = document.createElement('canvas');
         c.width = 64;
@@ -323,7 +493,7 @@
         if (link) link.href = c.toDataURL('image/png');
     })();
 
-    // 3. Интерактивная анимация золотисто-голубых искр на фоне
+    // 4. Интерактивная анимация золотисто-голубых искр на фоне
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -425,6 +595,7 @@
 
     animate();
 </script>
+<script src="translate.js"></script>
 
 </body>
 </html>
