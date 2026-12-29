@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UI-иконки XML и Брендовые иконки 512×512 | Студия «Искра-В»</title>
+    <title>UI-иконки XML и ИИ-генератор иконок 512×512 | Студия «Искра-В»</title>
     <style>
         :root {
             --bg-dark: #0F172A;
@@ -15,408 +15,72 @@
             --gradient: linear-gradient(135deg, #F6DC7A 0%, #38BDF8 100%);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.5; padding: 20px; min-height: 100vh; }
+        .container { max-width: 1220px; margin: 0 auto; }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.5;
-            padding: 20px;
-            min-height: 100vh;
-        }
+        header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap; gap: 12px; }
+        .brand { font-weight: 800; font-size: 1.2rem; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .brand span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header-right { display: flex; align-items: center; gap: 16px; }
+        .pro-btn { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; border: 1px solid var(--gold); background: rgba(246, 220, 122, 0.12); color: var(--gold); }
+        .pro-btn.active { background: var(--gradient); color: #0F172A; border: none; }
+        .back-link { color: var(--blue); text-decoration: none; font-size: 0.95rem; font-weight: 600; }
 
-        .container {
-            max-width: 1220px;
-            margin: 0 auto;
-        }
+        .workspace { display: grid; grid-template-columns: 430px 1fr; gap: 26px; align-items: start; }
+        .panel { background: var(--card-bg); border-radius: 16px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.08); }
+        .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg-dark); padding: 5px; border-radius: 11px; margin-bottom: 18px; border: 1px solid rgba(148, 163, 184, 0.25); }
+        .mode-btn { padding: 10px 6px; background: transparent; border: none; border-radius: 8px; color: var(--text-muted); font-size: 0.83rem; font-weight: 700; cursor: pointer; }
+        .mode-btn.active { background: var(--gradient); color: #0F172A; }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 18px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 6px; font-size: 0.86rem; font-weight: 600; color: var(--gold); }
+        .search-row { display: flex; gap: 8px; }
+        input[type="text"], input[type="file"], select { width: 100%; padding: 10px 12px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.92rem; }
+        input[type="file"] { padding: 7px; font-size: 0.84rem; cursor: pointer; }
+        .btn-search { padding: 10px 16px; background: rgba(56, 189, 248, 0.18); border: 1px solid var(--blue); color: var(--blue); border-radius: 9px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .btn-search:disabled { opacity: 0.5; cursor: wait; }
 
-        .brand {
-            font-weight: 800;
-            font-size: 1.2rem;
-            color: var(--text-main);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .q-tag { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); color: var(--text-muted); font-size: 0.76rem; padding: 3px 9px; border-radius: 6px; cursor: pointer; }
+        .icons-results { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 200px; overflow-y: auto; padding: 6px; background: var(--bg-dark); border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.2); }
+        .icon-item { height: 46px; background: var(--card-bg); border: 1px solid transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .icon-item.active { border-color: var(--gold); background: rgba(246, 220, 122, 0.15); }
 
-        .brand span {
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        .colors-row { display: flex; gap: 8px; align-items: center; }
+        .color-btn { flex: 1; height: 34px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+        .color-btn.active { border-color: #FFFFFF; transform: scale(1.05); }
+        input[type="color"] { width: 42px; height: 34px; border: none; background: transparent; cursor: pointer; }
 
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
+        .shapes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .shape-btn { padding: 8px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+        .shape-btn.active { border-color: var(--gold); color: var(--gold); }
+        input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
-        .pro-btn {
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            border: 1px solid var(--gold);
-            background: rgba(246, 220, 122, 0.12);
-            color: var(--gold);
-        }
+        .btn-primary { width: 100%; padding: 14px; background: var(--gradient); color: #0F172A; font-weight: 800; font-size: 0.96rem; border: none; border-radius: 10px; cursor: pointer; margin-top: 6px; }
+        .order-box { margin-top: 14px; padding: 12px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
+        .order-box a { color: var(--gold); font-weight: 700; text-decoration: none; }
 
-        .pro-btn.active {
-            background: var(--gradient);
-            color: #0F172A;
-            border: none;
-        }
+        .output-area { display: flex; flex-direction: column; gap: 20px; }
+        .preview-card, .code-card { background: var(--card-bg); border-radius: 16px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.08); }
+        .preview-card { display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 20px; }
+        .preview-box { text-align: center; }
+        .preview-box p { margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); }
+        canvas { border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45); background: repeating-conic-gradient(#162032 0% 25%, #0F172A 0% 50%) 50% / 16px 16px; }
 
-        .back-link {
-            color: var(--blue);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
+        .code-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+        .code-header h3 { font-size: 0.95rem; color: var(--blue); }
+        .btn-copy { background: rgba(56, 189, 248, 0.15); color: var(--blue); border: 1px solid var(--blue); padding: 5px 12px; border-radius: 7px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+        pre { background: var(--bg-dark); padding: 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06); color: #E2E8F0; font-family: Consolas, Monaco, monospace; font-size: 0.82rem; overflow-x: auto; max-height: 220px; white-space: pre; }
 
-        .workspace {
-            display: grid;
-            grid-template-columns: 430px 1fr;
-            gap: 26px;
-            align-items: start;
-        }
-
-        .panel {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-                .mode-switch {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            background: var(--bg-dark);
-            padding: 5px;
-            border-radius: 11px;
-            margin-bottom: 18px;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-        }
-
-        .mode-btn {
-            padding: 10px 6px;
-            background: transparent;
-            border: none;
-            border-radius: 8px;
-            color: var(--text-muted);
-            font-size: 0.83rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .mode-btn.active {
-            background: var(--gradient);
-            color: #0F172A;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--gold);
-        }
-
-        .search-row {
-            display: flex;
-            gap: 8px;
-        }
-
-        input[type="text"],
-        input[type="file"],
-        select {
-            width: 100%;
-            padding: 10px 12px;
-            background: var(--bg-dark);
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            border-radius: 9px;
-            color: var(--text-main);
-            font-size: 0.92rem;
-        }
-
-        input[type="file"] {
-            padding: 7px;
-            font-size: 0.84rem;
-            cursor: pointer;
-        }
-
-        .btn-search {
-            padding: 10px 16px;
-            background: rgba(56, 189, 248, 0.18);
-            border: 1px solid var(--blue);
-            color: var(--blue);
-            border-radius: 9px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .quick-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .q-tag {
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            color: var(--text-muted);
-            font-size: 0.76rem;
-            padding: 3px 9px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .icons-results {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            max-height: 200px;
-            overflow-y: auto;
-            padding: 6px;
-            background: var(--bg-dark);
-            border-radius: 10px;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-        }
-
-        .icon-item {
-            height: 46px;
-            background: var(--card-bg);
-            border: 1px solid transparent;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .icon-item.active {
-            border-color: var(--gold);
-            background: rgba(246, 220, 122, 0.15);
-        }
-
-        .colors-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .color-btn {
-            flex: 1;
-            height: 34px;
-            border-radius: 8px;
-            border: 2px solid transparent;
-            cursor: pointer;
-        }
-
-        .color-btn.active {
-            border-color: #FFFFFF;
-            transform: scale(1.05);
-        }
-
-        input[type="color"] {
-            width: 42px;
-            height: 34px;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-        }
-
-        .shapes-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .shape-btn {
-            padding: 8px;
-            background: var(--bg-dark);
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            border-radius: 9px;
-            color: var(--text-main);
-            font-size: 0.84rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .shape-btn.active {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--gold);
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            width: 100%;
-            padding: 14px;
-            background: var(--gradient);
-            color: #0F172A;
-            font-weight: 800;
-            font-size: 0.96rem;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 6px;
-        }
-
-        .order-box {
-            margin-top: 14px;
-            padding: 12px;
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 10px;
-            text-align: center;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        .order-box a {
-            color: var(--gold);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .output-area {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .preview-card, .code-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .preview-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .preview-box {
-            text-align: center;
-        }
-
-        .preview-box p {
-            margin-top: 8px;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-
-        canvas {
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-            background: repeating-conic-gradient(#162032 0% 25%, #0F172A 0% 50%) 50% / 16px 16px;
-        }
-
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            gap: 10px;
-        }
-
-        .code-header h3 {
-            font-size: 0.95rem;
-            color: var(--blue);
-        }
-
-        .btn-copy {
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--blue);
-            border: 1px solid var(--blue);
-            padding: 5px 12px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
-        pre {
-            background: var(--bg-dark);
-            padding: 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: #E2E8F0;
-            font-family: Consolas, Monaco, monospace;
-            font-size: 0.82rem;
-            overflow-x: auto;
-            max-height: 220px;
-            white-space: pre;
-        }
-
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(6px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-box {
-            background: var(--card-bg);
-            border: 1px solid var(--gold);
-            border-radius: 18px;
-            padding: 28px;
-            max-width: 440px;
-            width: 100%;
-            text-align: center;
-        }
-
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { background: var(--card-bg); border: 1px solid var(--gold); border-radius: 18px; padding: 28px; max-width: 440px; width: 100%; text-align: center; }
         .modal-box h3 { color: var(--gold); margin-bottom: 10px; }
         .modal-box p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
         .modal-row { display: flex; gap: 8px; margin-bottom: 14px; }
-        .btn-pay-link {
-            display: block; width: 100%; padding: 12px;
-            background: rgba(56, 189, 248, 0.15); border: 1px solid var(--blue);
-            color: var(--blue); border-radius: 10px; text-decoration: none;
-            font-weight: 700; font-size: 0.92rem; margin-bottom: 10px;
-        }
+        .btn-pay-link { display: block; width: 100%; padding: 12px; background: rgba(56, 189, 248, 0.15); border: 1px solid var(--blue); color: var(--blue); border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.92rem; margin-bottom: 10px; }
 
-        @media (max-width: 880px) {
-            .workspace { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 880px) { .workspace { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -441,9 +105,9 @@
             <!-- БЛОК А: Бесплатный поиск UI-иконок для кнопок и меню -->
             <div id="uiControls">
                 <div class="form-group">
-                    <label for="searchInput">Поиск иконки для интерфейса (на русском/англ.):</label>
+                    <label for="searchInput">Поиск иконки (на русском или англ.):</label>
                     <div class="search-row">
-                        <input type="text" id="searchInput" placeholder="Например: настройки, корзина, дом..." value="настройки" onkeydown="if(event.key==='Enter') searchIcons()">
+                        <input type="text" id="searchInput" placeholder="настройки, корзина, дом..." value="настройки" onkeydown="if(event.key==='Enter') searchIcons()">
                         <button class="btn-search" onclick="searchIcons()">Найти</button>
                     </div>
                     <div class="quick-tags">
@@ -472,18 +136,26 @@
                     </div>
                 </div>
             </div>
-
             <!-- БЛОК Б: Конструктор брендовой иконки приложения 512x512 -->
             <div id="launcherControls" style="display: none;">
                 <div class="form-group">
                     <label for="brandSource">Источник логотипа приложения:</label>
                     <select id="brandSource" onchange="toggleBrandSource()">
+                        <option value="ai">✨ ИИ-генерация по описанию</option>
                         <option value="mono">Монограмма (1–3 буквы названия)</option>
-                        <option value="upload">Своя картинка (от нейросети / дизайнера)</option>
+                        <option value="upload">Своя картинка с устройства</option>
                     </select>
                 </div>
 
-                <div id="monoGroup" class="form-group">
+                <div id="aiGroup" class="form-group">
+                    <label for="aiPromptInput">Опишите иконку (на русском или англ.):</label>
+                    <div class="search-row">
+                        <input type="text" id="aiPromptInput" placeholder="щит с замочной скважиной, ракета..." value="щит с оранжевой замочной скважиной">
+                        <button class="btn-search" id="aiGenBtn" onclick="generateAiIcon()">Создать ✦</button>
+                    </div>
+                </div>
+
+                <div id="monoGroup" class="form-group" style="display: none;">
                     <label for="monoText">Буквы названия (например: V, СД, МУ):</label>
                     <input type="text" id="monoText" maxlength="3" value="V" oninput="renderAll()">
                 </div>
@@ -514,8 +186,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Масштаб внутри безопасной зоны: <span id="scaleVal">60%</span></label>
-                    <input type="range" min="40" max="95" value="60" oninput="setScale(this.value)">
+                    <label>Масштаб внутри безопасной зоны: <span id="scaleVal">75%</span></label>
+                    <input type="range" min="40" max="100" value="75" oninput="setScale(this.value)">
                 </div>
             </div>
 
@@ -554,7 +226,7 @@
 <div id="proModal" class="modal-overlay">
     <div class="modal-box">
         <h3>★ PRO-доступ «Искра-В»</h3>
-        <p>Скачивайте готовые иконки приложений в максимальном качестве <strong>512×512 PNG без водяного знака</strong> для публикации в RuStore.</p>
+        <p>Скачивайте сгенерированные ИИ и брендовые иконки в качестве <strong>512×512 PNG без водяного знака</strong> для публикации в RuStore.</p>
         <a id="payVkLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pay-link">Получить код доступа (VK / ЮKassa — 390 ₽) →</a>
         <div class="modal-row">
             <input type="text" id="proCodeInput" placeholder="Введите код доступа">
@@ -564,12 +236,10 @@
     </div>
 </div>
 <script>
-    // Автоматическая установка ссылок на сообщество ВКонтакте
     const vkUrl = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
     document.getElementById('vkOrderLink').href = vkUrl;
     document.getElementById('payVkLink').href = vkUrl;
 
-    // Проверка PRO-статуса в памяти браузера
     let isPro = localStorage.getItem('iskra_pro_active') === 'true';
     const validCodes = ['ISKRA-PRO-2026', 'ISKRA-VIP', 'NAROD-PRO'];
 
@@ -606,19 +276,23 @@
         }
     }
 
-    // Словарь для поиска UI-иконок на русском языке
     const ruDict = {
         'дом': 'home', 'главная': 'home', 'настройки': 'settings', 'поиск': 'search',
         'корзина': 'cart', 'покупки': 'shopping', 'профиль': 'user', 'пользователь': 'account',
-        'камера': 'camera', 'фото': 'photo', 'замок': 'lock', 'безопасность': 'shield',
-        'карта': 'map', 'локация': 'location', 'звук': 'volume', 'микрофон': 'mic',
-        'музыка': 'music', 'огонь': 'fire', 'звезда': 'star', 'сердце': 'heart',
-        'чат': 'chat', 'сообщение': 'message', 'почта': 'email', 'телефон': 'phone',
-        'календарь': 'calendar', 'часы': 'clock', 'файл': 'file', 'документ': 'document',
+        'камера': 'camera', 'фото': 'photo', 'замок': 'lock', 'замочная скважина': 'keyhole',
+        'безопасность': 'shield', 'щит': 'shield', 'карта': 'map', 'локация': 'location',
+        'звук': 'volume', 'микрофон': 'mic', 'музыка': 'music', 'огонь': 'fire',
+        'звезда': 'star', 'сердце': 'heart', 'чат': 'chat', 'облако диалога': 'speech bubble',
+        'сообщение': 'message', 'почта': 'email', 'телефон': 'phone', 'календарь': 'calendar',
+        'часы': 'clock', 'файл': 'file', 'документ': 'document', 'сканер': 'scanner',
         'папка': 'folder', 'скачать': 'download', 'удалить': 'delete', 'карандаш': 'pencil',
         'плюс': 'plus', 'закрыть': 'close', 'галочка': 'check', 'меню': 'menu',
         'стрелка': 'arrow', 'назад': 'back', 'поделиться': 'share', 'облако': 'cloud',
-        'вайфай': 'wifi', 'батарея': 'battery', 'кошелек': 'wallet', 'искра': 'sparkles'
+        'вайфай': 'wifi', 'батарея': 'battery', 'кошелек': 'wallet', 'искра': 'spark',
+        'ракета': 'rocket', 'дрон': 'drone', 'таблетка': 'pill', 'пульс': 'heartbeat',
+        'книга': 'book', 'оранжевый': 'orange', 'оранжевой': 'orange', 'синий': 'blue',
+        'синей': 'blue', 'голубой': 'cyan', 'зеленый': 'green', 'красный': 'red',
+        'золотой': 'gold', 'черный': 'black', 'белый': 'white'
     };
 
     let mode = 'ui';
@@ -629,18 +303,21 @@
     let shapeType = 'squircle';
     let gradStart = '#0F172A';
     let gradEnd = '#1E3A8A';
-    let iconScale = 0.60;
+    let iconScale = 0.75;
     let uploadedAiImg = null;
 
     const apiBase = ['https:', '', 'api.iconify.design'].join('/');
 
     function translateQuery(raw) {
-        const clean = raw.toLowerCase().trim();
-        if (ruDict[clean]) return ruDict[clean];
-        for (const key in ruDict) {
-            if (clean.includes(key)) return ruDict[key];
+        let res = raw.toLowerCase().trim();
+        const keys = Object.keys(ruDict).sort((a, b) => b.length - a.length);
+        for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            if (res.includes(k)) {
+                res = res.split(k).join(ruDict[k]);
+            }
         }
-        return clean || 'settings';
+        return res || 'settings';
     }
 
     function quickSearch(word) {
@@ -739,9 +416,41 @@
 
     function toggleBrandSource() {
         const src = document.getElementById('brandSource').value;
+        document.getElementById('aiGroup').style.display = (src === 'ai') ? 'block' : 'none';
         document.getElementById('monoGroup').style.display = (src === 'mono') ? 'block' : 'none';
         document.getElementById('uploadGroup').style.display = (src === 'upload') ? 'block' : 'none';
         renderAll();
+    }
+
+    function generateAiIcon() {
+        const rawPrompt = document.getElementById('aiPromptInput').value.trim();
+        if (!rawPrompt) return;
+
+        const btn = document.getElementById('aiGenBtn');
+        const origText = btn.textContent;
+        btn.textContent = 'Рисую...';
+        btn.disabled = true;
+
+        const enDesc = translateQuery(rawPrompt);
+        const stylePrompt = enDesc + ', minimalist flat vector app icon, dark slate background #0F172A, centered bold emblem, clean modern UI, no text, high contrast';
+        const seed = Math.floor(Math.random() * 100000);
+        const aiDomain = ['https:', '', 'image.pollinations.ai', 'prompt'].join('/');
+        const fullUrl = aiDomain + '/' + encodeURIComponent(stylePrompt) + '?width=512&height=512&nologo=true&seed=' + seed;
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() {
+            uploadedAiImg = img;
+            btn.textContent = origText;
+            btn.disabled = false;
+            renderAll();
+        };
+        img.onerror = function() {
+            btn.textContent = origText;
+            btn.disabled = false;
+            alert('Не удалось сгенерировать картинку. Попробуйте нажать «Создать» ещё раз.');
+        };
+        img.src = fullUrl;
     }
 
     function handleAiUpload(event) {
@@ -847,13 +556,17 @@
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(txt, size / 2, size / 2 + fSize * 0.04);
-            } else if (uploadedAiImg) {
+            } else if ((brandSrc === 'upload' || brandSrc === 'ai') && uploadedAiImg) {
                 const imgSize = size * iconScale;
                 const pos = (size - imgSize) / 2;
                 ctx.drawImage(uploadedAiImg, pos, pos, imgSize, imgSize);
+            } else if (brandSrc === 'ai') {
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '600 ' + Math.round(size * 0.045) + 'px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Нажмите «Создать ✦»', size / 2, size / 2);
             }
 
-            // Водяной знак для бесплатных пользователей на большом холсте
             if (!isPro && size >= 512) {
                 ctx.fillStyle = 'rgba(248, 250, 252, 0.55)';
                 ctx.font = '700 22px sans-serif';
