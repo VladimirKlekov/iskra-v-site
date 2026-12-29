@@ -33,7 +33,7 @@
         }
 
         .container {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
             width: 100%;
         }
@@ -74,7 +74,7 @@
 
         .workspace {
             display: grid;
-            grid-template-columns: 380px 1fr;
+            grid-template-columns: 410px 1fr;
             gap: 26px;
             align-items: start;
         }
@@ -86,29 +86,86 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .form-group {
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--bg-dark);
+            padding: 5px;
+            border-radius: 11px;
             margin-bottom: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .mode-tab {
+            padding: 8px 4px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-tab.active {
+            background: var(--gradient);
+            color: #0F172A;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-size: 0.88rem;
+            margin-bottom: 6px;
+            font-size: 0.86rem;
             font-weight: 600;
             color: var(--gold);
         }
 
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-dark);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 9px;
+            color: var(--text-main);
+            font-size: 0.92rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.8rem;
+        }
+
         .symbols-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+            max-height: 185px;
+            overflow-y: auto;
+            padding-right: 4px;
         }
 
         .sym-btn {
-            height: 46px;
+            height: 42px;
             background: var(--bg-dark);
             border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 10px;
+            border-radius: 9px;
             color: var(--text-main);
             cursor: pointer;
             display: flex;
@@ -123,26 +180,35 @@
 
         .sym-btn.active {
             border-color: var(--gold);
-            background: rgba(246, 220, 122, 0.12);
+            background: rgba(246, 220, 122, 0.15);
+            color: var(--gold);
         }
 
-        .colors-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
+        .colors-row {
+            display: flex;
             gap: 8px;
+            align-items: center;
         }
 
         .color-btn {
-            height: 36px;
+            flex: 1;
+            height: 34px;
             border-radius: 8px;
             border: 2px solid transparent;
             cursor: pointer;
-            transition: transform 0.15s;
         }
 
         .color-btn.active {
             border-color: #FFFFFF;
-            transform: scale(1.06);
+            transform: scale(1.05);
+        }
+
+        input[type="color"] {
+            width: 42px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
         }
 
         .shapes-grid {
@@ -152,12 +218,12 @@
         }
 
         .shape-btn {
-            padding: 9px;
+            padding: 8px;
             background: var(--bg-dark);
             border: 1px solid rgba(148, 163, 184, 0.3);
             border-radius: 9px;
             color: var(--text-main);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -184,11 +250,6 @@
             border-radius: 10px;
             cursor: pointer;
             margin-top: 6px;
-            transition: opacity 0.2s;
-        }
-
-        .btn-primary:hover {
-            opacity: 0.92;
         }
 
         .output-area {
@@ -200,7 +261,7 @@
         .preview-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 24px;
+            padding: 22px;
             border: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
@@ -214,7 +275,7 @@
         }
 
         .preview-box p {
-            margin-top: 10px;
+            margin-top: 8px;
             font-size: 0.82rem;
             color: var(--text-muted);
         }
@@ -228,7 +289,7 @@
         .code-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px;
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
@@ -236,11 +297,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+            gap: 10px;
         }
 
         .code-header h3 {
-            font-size: 1.05rem;
+            font-size: 0.96rem;
             color: var(--blue);
         }
 
@@ -248,11 +310,12 @@
             background: rgba(56, 189, 248, 0.15);
             color: var(--blue);
             border: 1px solid var(--blue);
-            padding: 6px 14px;
-            border-radius: 8px;
+            padding: 5px 12px;
+            border-radius: 7px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .btn-copy:hover {
@@ -262,18 +325,18 @@
 
         pre {
             background: var(--bg-dark);
-            padding: 16px;
+            padding: 14px;
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.06);
             color: #E2E8F0;
             font-family: Consolas, Monaco, "Courier New", monospace;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             overflow-x: auto;
-            max-height: 290px;
+            max-height: 220px;
             white-space: pre;
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 880px) {
             .workspace {
                 grid-template-columns: 1fr;
             }
@@ -291,13 +354,32 @@
     <div class="workspace">
         <!-- Левая панель настроек -->
         <div class="panel">
-            <div class="form-group">
-                <label>1. Выберите векторный символ</label>
+            <label>1. Источник символа (3 режима):</label>
+            <div class="mode-tabs">
+                <button class="mode-tab active" onclick="switchMode('library', this)">Библиотека</button>
+                <button class="mode-tab" onclick="switchMode('text', this)">Буквы / Текст</button>
+                <button class="mode-tab" onclick="switchMode('custom', this)">Свой SVG</button>
+            </div>
+
+            <!-- Режим 1: Библиотека (20 иконок) -->
+            <div id="tab-library" class="tab-pane active form-group">
                 <div class="symbols-grid" id="symbolsGrid"></div>
             </div>
 
+            <!-- Режим 2: Монограмма / Буквы -->
+            <div id="tab-text" class="tab-pane form-group">
+                <label for="monoInput">Введите 1–3 буквы (монограмма приложения):</label>
+                <input type="text" id="monoInput" maxlength="3" value="V" placeholder="Например: МУ, SD, V" oninput="renderAll()">
+            </div>
+
+            <!-- Режим 3: Свой SVG или Path -->
+            <div id="tab-custom" class="tab-pane form-group">
+                <label for="customSvgInput">Вставьте код SVG или значение атрибута d="..." (24×24):</label>
+                <textarea id="customSvgInput" placeholder='<svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>' oninput="parseCustomSvg()"></textarea>
+            </div>
+
             <div class="form-group">
-                <label>2. Форма подложки</label>
+                <label>2. Форма подложки (для PNG)</label>
                 <div class="shapes-grid">
                     <button class="shape-btn active" onclick="setShape('squircle', this)">Скруглённая</button>
                     <button class="shape-btn" onclick="setShape('circle', this)">Круг</button>
@@ -306,22 +388,25 @@
             </div>
 
             <div class="form-group">
-                <label>3. Цвет фона иконки</label>
-                <div class="colors-grid">
-                    <button class="color-btn active" style="background: #0284C7;" onclick="setColors('#0284C7', '#0369A1', this)"></button>
-                    <button class="color-btn" style="background: #0D9488;" onclick="setColors('#0D9488', '#0F766E', this)"></button>
-                    <button class="color-btn" style="background: #DC2626;" onclick="setColors('#DC2626', '#991B1B', this)"></button>
-                    <button class="color-btn" style="background: #D97706;" onclick="setColors('#D97706', '#B45309', this)"></button>
-                    <button class="color-btn" style="background: #18181B; border-color: #334155;" onclick="setColors('#18181B', '#09090B', this)"></button>
+                <label>3. Цвет фона иконки (или выберите свой)</label>
+                <div class="colors-row">
+                    <button class="color-btn active" style="background: #0284C7;" onclick="setBgColor('#0284C7', this)"></button>
+                    <button class="color-btn" style="background: #0D9488;" onclick="setBgColor('#0D9488', this)"></button>
+                    <button class="color-btn" style="background: #DC2626;" onclick="setBgColor('#DC2626', this)"></button>
+                    <button class="color-btn" style="background: #D97706;" onclick="setBgColor('#D97706', this)"></button>
+                    <button class="color-btn" style="background: #18181B; border: 1px solid #334155;" onclick="setBgColor('#18181B', this)"></button>
+                    <input type="color" id="bgPicker" value="#0284C7" oninput="setBgColor(this.value, null)" title="Свой цвет фона">
                 </div>
             </div>
 
             <div class="form-group">
                 <label>4. Цвет символа</label>
-                <div class="shapes-grid">
-                    <button class="shape-btn active" onclick="setIconColor('#FFFFFF', this)">Белый</button>
-                    <button class="shape-btn" onclick="setIconColor('#F6DC7A', this)">Золотой</button>
-                    <button class="shape-btn" onclick="setIconColor('#38BDF8', this)">Голубой</button>
+                <div class="colors-row">
+                    <button class="color-btn active" style="background: #FFFFFF;" onclick="setIconColor('#FFFFFF', this)"></button>
+                    <button class="color-btn" style="background: #F6DC7A;" onclick="setIconColor('#F6DC7A', this)"></button>
+                    <button class="color-btn" style="background: #38BDF8;" onclick="setIconColor('#38BDF8', this)"></button>
+                    <button class="color-btn" style="background: #10B981;" onclick="setIconColor('#10B981', this)"></button>
+                    <input type="color" id="iconPicker" value="#FFFFFF" oninput="setIconColor(this.value, null)" title="Свой цвет символа">
                 </div>
             </div>
 
@@ -337,7 +422,7 @@
         <div class="output-area">
             <div class="preview-card">
                 <div class="preview-box">
-                    <canvas id="iconCanvas" width="512" height="512" style="width: 180px; height: 180px;"></canvas>
+                    <canvas id="iconCanvas" width="512" height="512" style="width: 170px; height: 170px;"></canvas>
                     <p>Витрина RuStore (512×512 px)</p>
                 </div>
                 <div class="preview-box">
@@ -348,10 +433,18 @@
 
             <div class="code-card">
                 <div class="code-header">
-                    <h3>Код для Android Studio (res/drawable/ic_launcher_foreground.xml)</h3>
-                    <button class="btn-copy" onclick="copyXml(this)">Копировать XML</button>
+                    <h3>1. Передний план (res/drawable/ic_launcher_foreground.xml)</h3>
+                    <button class="btn-copy" onclick="copyCode('xmlForeground', this)">Копировать XML</button>
                 </div>
-                <pre id="xmlOutput"></pre>
+                <pre id="xmlForeground"></pre>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <h3>2. Фон иконки (res/drawable/ic_launcher_background.xml)</h3>
+                    <button class="btn-copy" onclick="copyCode('xmlBackground', this)">Копировать XML</button>
+                </div>
+                <pre id="xmlBackground"></pre>
             </div>
         </div>
     </div>
@@ -365,18 +458,31 @@
         { id: 'mic', name: 'Голос', path: 'M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM17.3 11C17.3 14 14.76 16.1 12 16.1C9.24 16.1 6.7 14 6.7 11H5C5 14.41 7.72 17.23 11 17.72V21H13V17.72C16.28 17.23 19 14.41 19 11H17.3Z' },
         { id: 'bolt', name: 'Молния', path: 'M11 21H10L11 14H7.5C6.92 14 6.67 13.34 7.05 12.9L13 3H14L13 10H16.5C17.08 10 17.33 10.66 16.95 11.1L11 21Z' },
         { id: 'cross', name: 'Помощь', path: 'M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z' },
-        { id: 'code', name: 'Код', path: 'M9.4 16.6L4.8 12L9.4 7.4L8 6L2 12L8 18L9.4 16.6ZM14.6 16.6L19.2 12L14.6 7.4L16 6L22 12L16 18L14.6 16.6Z' }
+        { id: 'code', name: 'Код', path: 'M9.4 16.6L4.8 12L9.4 7.4L8 6L2 12L8 18L9.4 16.6ZM14.6 16.6L19.2 12L14.6 7.4L16 6L22 12L16 18L14.6 16.6Z' },
+        { id: 'camera', name: 'Камера', path: 'M9 2L7.17 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4H16.83L15 2H9ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z' },
+        { id: 'chat', name: 'Чат', path: 'M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM6 9H18V11H6V9ZM14 14H6V12H14V14ZM18 8H6V6H18V8Z' },
+        { id: 'star', name: 'Звезда', path: 'M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z' },
+        { id: 'wallet', name: 'Кошелёк', path: 'M21 18V19C21 20.1 20.1 21 19 21H5C3.89 21 3 20.1 3 19V5C3 3.9 3.89 3 5 3H19C20.1 3 21 3.9 21 5V6H12C10.89 6 10 6.9 10 8V16C10 17.1 10.89 18 12 18H21ZM12 16H22V8H12V16ZM16 13.5C15.17 13.5 14.5 12.83 14.5 12C14.5 11.17 15.17 10.5 16 10.5C16.83 10.5 17.5 11.17 17.5 12C17.5 12.83 16.83 13.5 16 13.5Z' },
+        { id: 'location', name: 'Локация', path: 'M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z' },
+        { id: 'settings', name: 'Настройки', path: 'M19.14 12.94C19.18 12.64 19.2 12.33 19.2 12C19.2 11.68 19.18 11.36 19.13 11.06L21.16 9.48C21.34 9.34 21.39 9.07 21.28 8.87L19.36 5.55C19.24 5.33 18.99 5.26 18.77 5.33L16.38 6.29C15.88 5.91 15.35 5.59 14.76 5.35L14.4 2.81C14.36 2.57 14.16 2.4 13.92 2.4H10.08C9.84 2.4 9.65 2.57 9.61 2.81L9.25 5.35C8.66 5.59 8.12 5.92 7.63 6.29L5.24 5.33C5.02 5.25 4.77 5.33 4.65 5.55L2.74 8.87C2.62 9.08 2.66 9.34 2.86 9.48L4.89 11.06C4.84 11.36 4.8 11.69 4.8 12C4.8 12.31 4.82 12.64 4.87 12.94L2.84 14.52C2.66 14.66 2.61 14.93 2.72 15.13L4.64 18.45C4.76 18.67 5.01 18.74 5.23 18.67L7.62 17.71C8.12 18.09 8.65 18.41 9.24 18.65L9.6 21.19C9.65 21.43 9.84 21.6 10.08 21.6H13.92C14.16 21.6 14.36 21.43 14.39 21.19L14.75 18.65C15.34 18.41 15.88 18.09 16.37 17.71L18.76 18.67C18.98 18.75 19.23 18.67 19.35 18.45L21.27 15.13C21.39 14.91 21.34 14.66 21.15 14.52L19.14 12.94ZM12 15.6C10.02 15.6 8.4 13.98 8.4 12C8.4 10.02 10.02 8.4 12 8.4C13.98 8.4 15.6 10.02 15.6 12C15.6 13.98 13.98 15.6 12 15.6Z' },
+        { id: 'cloud', name: 'Облако', path: 'M19.35 10.04C18.67 6.59 15.64 4 12 4C9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14C0 17.31 2.69 20 6 20H19C21.76 20 24 17.76 24 15C24 12.36 21.95 10.22 19.35 10.04Z' },
+        { id: 'lock', name: 'Замок', path: 'M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 17C10.9 17 10 16.1 10 15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15C14 16.1 13.1 17 12 17ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9C13.71 2.9 15.1 4.29 15.1 6V8Z' },
+        { id: 'book', name: 'Книга', path: 'M18 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V4C20 2.9 19.1 2 18 2ZM6 4H11V12L8.5 10.5L6 12V4Z' },
+        { id: 'music', name: 'Музыка', path: 'M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17C6 19.21 7.79 21 10 21C12.21 21 14 19.21 14 17V7H18V3H12Z' },
+        { id: 'cart', name: 'Покупки', path: 'M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z' },
+        { id: 'rocket', name: 'Старт', path: 'M12 2.5C12 2.5 16.5 6.5 16.5 13C16.5 15.2 15.7 17.2 14.5 18.8L16.5 21.5H7.5L9.5 18.8C8.3 17.2 7.5 15.2 7.5 13C7.5 6.5 12 2.5 12 2.5ZM12 9C10.9 9 10 9.9 10 11C10 12.1 10.9 13 12 13C13.1 13 14 12.1 14 11C14 9.9 13.1 9 12 9Z' }
     ];
 
+    let currentMode = 'library';
     let selectedSymbol = symbols[0];
+    let customPathData = 'M12 2L2 22H22L12 2Z';
     let shapeType = 'squircle';
-    let bgTop = '#0284C7';
-    let bgBottom = '#0369A1';
+    let bgColor = '#0284C7';
     let iconColor = '#FFFFFF';
     let iconScale = 0.55;
 
-    const svgNs = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
-    const androidNs = ['http:', '', 'https://android.com', 'apk', 'res', 'android'].join('/');
+    const svgNs = 'http://' + 'www.w3.org/2000/svg';
+    const androidNs = 'http://' + 'https://android.com';
 
     function initSymbols() {
         const grid = document.getElementById('symbolsGrid');
@@ -384,7 +490,7 @@
             const btn = document.createElement('button');
             btn.className = 'sym-btn' + (idx === 0 ? ' active' : '');
             btn.title = sym.name;
-            btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="${svgNs}"><path d="${sym.path}"/></svg>`;
+            btn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="${svgNs}"><path d="${sym.path}"/></svg>`;
             btn.onclick = () => {
                 selectedSymbol = sym;
                 document.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('active'));
@@ -395,6 +501,28 @@
         });
     }
 
+    function switchMode(mode, btn) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.getElementById('tab-' + mode).classList.add('active');
+        renderAll();
+    }
+
+    function parseCustomSvg() {
+        const raw = document.getElementById('customSvgInput').value.trim();
+        if (!raw) return;
+        const match = raw.match(/d=["']([^"']+)["']/i);
+        if (match && match[1]) {
+            customPathData = match[1];
+        } else {
+            customPathData = raw;
+        }
+        renderAll();
+    }
+
     function setShape(type, btn) {
         shapeType = type;
         btn.parentElement.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
@@ -402,18 +530,23 @@
         renderAll();
     }
 
-    function setColors(c1, c2, btn) {
-        bgTop = c1;
-        bgBottom = c2;
-        document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    function setBgColor(color, btn) {
+        bgColor = color;
+        document.getElementById('bgPicker').value = color;
+        if (btn) {
+            btn.parentElement.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
         renderAll();
     }
 
     function setIconColor(color, btn) {
         iconColor = color;
-        btn.parentElement.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        document.getElementById('iconPicker').value = color;
+        if (btn) {
+            btn.parentElement.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
         renderAll();
     }
 
@@ -428,7 +561,6 @@
         const ctx = canvasEl.getContext('2d');
         ctx.clearRect(0, 0, size, size);
 
-        // 1. Форма подложки
         ctx.save();
         ctx.beginPath();
         if (shapeType === 'circle') {
@@ -446,74 +578,68 @@
         ctx.closePath();
         ctx.clip();
 
-        // 2. Градиент фона
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, bgTop);
-        grad.addColorStop(1, bgBottom);
-        ctx.fillStyle = grad;
+        ctx.fillStyle = bgColor;
         ctx.fillRect(0, 0, size, size);
 
-        // 3. Отрисовка векторного символа из Path2D
-        const path2d = new Path2D(selectedSymbol.path);
-        const targetPx = size * iconScale;
-        const scaleFactor = targetPx / 24;
-        const offset = (size - targetPx) / 2;
+        if (currentMode === 'text') {
+            const txt = (document.getElementById('monoInput').value || 'V').toUpperCase();
+            ctx.fillStyle = iconColor;
+            const fontSize = Math.round(size * iconScale * (txt.length > 1 ? 0.85 : 1.05));
+            ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(txt, size / 2, size / 2 + fontSize * 0.05);
+        } else {
+            const pathStr = currentMode === 'library' ? selectedSymbol.path : customPathData;
+            try {
+                const path2d = new Path2D(pathStr);
+                const targetPx = size * iconScale;
+                const scaleFactor = targetPx / 24;
+                const offset = (size - targetPx) / 2;
 
-        ctx.translate(offset, offset);
-        ctx.scale(scaleFactor, scaleFactor);
-        ctx.fillStyle = iconColor;
-        ctx.fill(path2d);
-        ctx.restore();
-    }
-
-    function updateXmlCode() {
-        const scaleVal = (iconScale * 1.35).toFixed(2);
-        const xml = `<vector xmlns:android="${androidNs}"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-
-    <group
-        android:pivotX="12"
-        android:pivotY="12"
-        android:scaleX="${scaleVal}"
-        android:scaleY="${scaleVal}">
-        <path
-            android:fillColor="${iconColor}"
-            android:pathData="${selectedSymbol.path}"/>
-    </group>
-</vector>`;
-        document.getElementById('xmlOutput').textContent = xml;
-    }
-
-    function renderAll() {
-        drawIconToCanvas(document.getElementById('iconCanvas'));
-        drawIconToCanvas(document.getElementById('miniCanvas'));
-        updateXmlCode();
-    }
-
-    function downloadPng() {
-        const canvasEl = document.getElementById('iconCanvas');
-        const link = document.createElement('a');
-        link.download = `ic_launcher_${selectedSymbol.id}_512.png`;
-        link.href = canvasEl.toDataURL('image/png');
-        link.click();
-    }
-
-    function copyXml(btn) {
-        const text = document.getElementById('xmlOutput').textContent;
-        navigator.clipboard.writeText(text).then(() => {
-            const orig = btn.textContent;
-            btn.textContent = 'Скопировано! ✓';
-            setTimeout(() => { btn.textContent = orig; }, 2000);
-        });
-    }
-
-    initSymbols();
-    renderAll();
-</script>
-
-</body>
-</html>
-
+                ctx.translate(offset, offset);
+ctx.scale(scaleFactor, scaleFactor);
+ctx.fillStyle = iconColor;
+ctx.fill(path2d);
+} catch (e) {}
+}
+ctx.restore();
+}
+function updateXmlCode() {
+const scaleVal = (iconScale * 1.15).toFixed(2);
+let fgXml = '';
+if (currentMode === 'text') {
+const txt = (document.getElementById('monoInput').value || 'V').toUpperCase();
+fgXml = <!-- Для текстовой монограммы "${txt}" используйте PNG-иконку (кнопка слева) или вставьте векторный контур букв во вкладке "Свой SVG" -->;
+} else {
+const pathStr = currentMode === 'library' ? selectedSymbol.path : customPathData;
+fgXml = `
+`;
+}
+const bgXml = `
+`;
+document.getElementById('xmlForeground').textContent = fgXml;
+document.getElementById('xmlBackground').textContent = bgXml;
+}
+function renderAll() {
+drawIconToCanvas(document.getElementById('iconCanvas'));
+drawIconToCanvas(document.getElementById('miniCanvas'));
+updateXmlCode();
+}
+function downloadPng() {
+const canvasEl = document.getElementById('iconCanvas');
+const link = document.createElement('a');
+link.download = ic_launcher_iskra_512.png;
+link.href = canvasEl.toDataURL('image/png');
+link.click();
+}
+function copyCode(elId, btn) {
+const text = document.getElementById(elId).textContent;
+navigator.clipboard.writeText(text).then(() => {
+const orig = btn.textContent;
+btn.textContent = 'Скопировано! ✓';
+setTimeout(() => { btn.textContent = orig; }, 2000);
+});
+}
+initSymbols();
+renderAll();
