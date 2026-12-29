@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Поиск и генератор иконок Android (XML / PNG) | Студия «Искра-В»</title>
+    <title>UI-иконки XML и Брендовые иконки 512×512 | Студия «Искра-В»</title>
     <style>
         :root {
             --bg-dark: #0F172A;
@@ -19,7 +19,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         body {
@@ -28,14 +28,11 @@
             line-height: 1.5;
             padding: 20px;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         .container {
             max-width: 1220px;
             margin: 0 auto;
-            width: 100%;
         }
 
         header {
@@ -65,6 +62,29 @@
             -webkit-text-fill-color: transparent;
         }
 
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .pro-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid var(--gold);
+            background: rgba(246, 220, 122, 0.12);
+            color: var(--gold);
+        }
+
+        .pro-btn.active {
+            background: var(--gradient);
+            color: #0F172A;
+            border: none;
+        }
+
         .back-link {
             color: var(--blue);
             text-decoration: none;
@@ -74,7 +94,7 @@
 
         .workspace {
             display: grid;
-            grid-template-columns: 420px 1fr;
+            grid-template-columns: 430px 1fr;
             gap: 26px;
             align-items: start;
         }
@@ -86,7 +106,7 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .mode-switch {
+                .mode-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6px;
@@ -103,10 +123,9 @@
             border: none;
             border-radius: 8px;
             color: var(--text-muted);
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
         }
 
         .mode-btn.active {
@@ -115,7 +134,7 @@
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 15px;
         }
 
         label {
@@ -131,14 +150,22 @@
             gap: 8px;
         }
 
-        input[type="text"] {
-            flex: 1;
+        input[type="text"],
+        input[type="file"],
+        select {
+            width: 100%;
             padding: 10px 12px;
             background: var(--bg-dark);
             border: 1px solid rgba(148, 163, 184, 0.3);
             border-radius: 9px;
             color: var(--text-main);
             font-size: 0.92rem;
+        }
+
+        input[type="file"] {
+            padding: 7px;
+            font-size: 0.84rem;
+            cursor: pointer;
         }
 
         .btn-search {
@@ -149,11 +176,6 @@
             border-radius: 9px;
             font-weight: 700;
             cursor: pointer;
-        }
-
-        .btn-search:hover {
-            background: var(--blue);
-            color: #0F172A;
         }
 
         .quick-tags {
@@ -173,44 +195,32 @@
             cursor: pointer;
         }
 
-        .q-tag:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
         .icons-results {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 8px;
-            max-height: 210px;
+            max-height: 200px;
             overflow-y: auto;
-            padding: 4px;
+            padding: 6px;
             background: var(--bg-dark);
             border-radius: 10px;
             border: 1px solid rgba(148, 163, 184, 0.2);
         }
 
         .icon-item {
-            height: 48px;
+            height: 46px;
             background: var(--card-bg);
             border: 1px solid transparent;
             border-radius: 8px;
-            color: var(--text-main);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.15s;
-        }
-
-        .icon-item:hover {
-            border-color: var(--blue);
         }
 
         .icon-item.active {
             border-color: var(--gold);
             background: rgba(246, 220, 122, 0.15);
-            color: var(--gold);
         }
 
         .colors-row {
@@ -281,17 +291,37 @@
             margin-top: 6px;
         }
 
+        .order-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .order-box a {
+            color: var(--gold);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
         .output-area {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        .preview-card {
+        .preview-card, .code-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px;
             border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .preview-card {
             display: flex;
             align-items: center;
             justify-content: space-around;
@@ -313,13 +343,6 @@
             border-radius: 12px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             background: repeating-conic-gradient(#162032 0% 25%, #0F172A 0% 50%) 50% / 16px 16px;
-        }
-
-        .code-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .code-header {
@@ -344,12 +367,6 @@
             cursor: pointer;
             font-size: 0.82rem;
             font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .btn-copy:hover {
-            background: var(--blue);
-            color: #0F172A;
         }
 
         pre {
@@ -358,17 +375,47 @@
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.06);
             color: #E2E8F0;
-            font-family: Consolas, Monaco, "Courier New", monospace;
+            font-family: Consolas, Monaco, monospace;
             font-size: 0.82rem;
             overflow-x: auto;
-            max-height: 240px;
+            max-height: 220px;
             white-space: pre;
         }
 
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 18px;
+            padding: 28px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-box h3 { color: var(--gold); margin-bottom: 10px; }
+        .modal-box p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
+        .modal-row { display: flex; gap: 8px; margin-bottom: 14px; }
+        .btn-pay-link {
+            display: block; width: 100%; padding: 12px;
+            background: rgba(56, 189, 248, 0.15); border: 1px solid var(--blue);
+            color: var(--blue); border-radius: 10px; text-decoration: none;
+            font-weight: 700; font-size: 0.92rem; margin-bottom: 10px;
+        }
+
         @media (max-width: 880px) {
-            .workspace {
-                grid-template-columns: 1fr;
-            }
+            .workspace { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -376,57 +423,78 @@
 
 <div class="container">
     <header>
-        <a href="index.html" class="brand"><span>✦ V</span> Студия «Искра-В» — Поиск и генератор иконок Android</a>
-        <a href="index.html" class="back-link">← На главную</a>
+        <a href="index.html" class="brand"><span>✦ V</span> Студия «Искра-В» — Иконки и XML</a>
+        <div class="header-right">
+            <button id="proHeaderBtn" class="pro-btn" onclick="openProModal()">★ PRO-доступ</button>
+            <a href="index.html" class="back-link">← На главную</a>
+        </div>
     </header>
 
     <div class="workspace">
         <div class="panel">
-            <label>1. Тип иконки для проекта:</label>
+            <label>1. Выберите задачу:</label>
             <div class="mode-switch">
-                <button class="mode-btn active" onclick="setOutputType('ui', this)">UI-иконка (меню / кнопки)</button>
-                <button class="mode-btn" onclick="setOutputType('launcher', this)">Иконка приложения (512px)</button>
+                <button class="mode-btn active" onclick="switchMode('ui', this)">UI-иконки (меню / XML)</button>
+                <button class="mode-btn" onclick="switchMode('launcher', this)">Иконка приложения (512px)</button>
             </div>
 
-            <div class="form-group">
-                <label for="searchInput">2. Поиск по названию (на русском или английском):</label>
-                <div class="search-row">
-                    <input type="text" id="searchInput" placeholder="Например: настройки, корзина, дом, поиск..." value="настройки" onkeydown="if(event.key==='Enter') searchIcons()">
-                    <button class="btn-search" onclick="searchIcons()">Найти</button>
-                </div>
-                <div class="quick-tags">
-                    <span class="q-tag" onclick="quickSearch('дом')">дом</span>
-                    <span class="q-tag" onclick="quickSearch('профиль')">профиль</span>
-                    <span class="q-tag" onclick="quickSearch('корзина')">корзина</span>
-                    <span class="q-tag" onclick="quickSearch('камера')">камера</span>
-                    <span class="q-tag" onclick="quickSearch('замок')">замок</span>
-                    <span class="q-tag" onclick="quickSearch('карта')">карта</span>
-                    <span class="q-tag" onclick="quickSearch('звук')">звук</span>
-                    <span class="q-tag" onclick="quickSearch('огонь')">огонь</span>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label id="resultsLabel">Найденные векторные иконки (нажмите для выбора):</label>
-                <div class="icons-results" id="iconsResults"></div>
-            </div>
-
-            <div class="form-group">
-                <label>3. Цвет самой иконки</label>
-                <div class="colors-row">
-                    <button class="color-btn active" style="background: #FFFFFF;" onclick="setIconColor('#FFFFFF', this)"></button>
-                    <button class="color-btn" style="background: #F6DC7A;" onclick="setIconColor('#F6DC7A', this)"></button>
-                    <button class="color-btn" style="background: #38BDF8;" onclick="setIconColor('#38BDF8', this)"></button>
-                    <button class="color-btn" style="background: #10B981;" onclick="setIconColor('#10B981', this)"></button>
-                    <button class="color-btn" style="background: #0F172A; border: 1px solid #334155;" onclick="setIconColor('#0F172A', this)"></button>
-                    <input type="color" id="iconPicker" value="#FFFFFF" oninput="setIconColor(this.value, null)" title="Любой свой цвет">
-                </div>
-            </div>
-
-            <!-- Настройки фона (показываются только в режиме "Иконка приложения") -->
-            <div id="launcherSettings" style="display: none;">
+            <!-- БЛОК А: Бесплатный поиск UI-иконок для кнопок и меню -->
+            <div id="uiControls">
                 <div class="form-group">
-                    <label>4. Форма подложки (для PNG)</label>
+                    <label for="searchInput">Поиск иконки для интерфейса (на русском/англ.):</label>
+                    <div class="search-row">
+                        <input type="text" id="searchInput" placeholder="Например: настройки, корзина, дом..." value="настройки" onkeydown="if(event.key==='Enter') searchIcons()">
+                        <button class="btn-search" onclick="searchIcons()">Найти</button>
+                    </div>
+                    <div class="quick-tags">
+                        <span class="q-tag" onclick="quickSearch('дом')">дом</span>
+                        <span class="q-tag" onclick="quickSearch('профиль')">профиль</span>
+                        <span class="q-tag" onclick="quickSearch('корзина')">корзина</span>
+                        <span class="q-tag" onclick="quickSearch('камера')">камера</span>
+                        <span class="q-tag" onclick="quickSearch('замок')">замок</span>
+                        <span class="q-tag" onclick="quickSearch('карта')">карта</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label id="resultsLabel">Выберите найденную иконку:</label>
+                    <div class="icons-results" id="iconsResults"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Цвет UI-иконки</label>
+                    <div class="colors-row">
+                        <button class="color-btn active" style="background: #FFFFFF;" onclick="setIconColor('#FFFFFF', this)"></button>
+                        <button class="color-btn" style="background: #F6DC7A;" onclick="setIconColor('#F6DC7A', this)"></button>
+                        <button class="color-btn" style="background: #38BDF8;" onclick="setIconColor('#38BDF8', this)"></button>
+                        <button class="color-btn" style="background: #0F172A; border: 1px solid #334155;" onclick="setIconColor('#0F172A', this)"></button>
+                        <input type="color" id="iconPicker" value="#FFFFFF" oninput="setIconColor(this.value, null)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК Б: Конструктор брендовой иконки приложения 512x512 -->
+            <div id="launcherControls" style="display: none;">
+                <div class="form-group">
+                    <label for="brandSource">Источник логотипа приложения:</label>
+                    <select id="brandSource" onchange="toggleBrandSource()">
+                        <option value="mono">Монограмма (1–3 буквы названия)</option>
+                        <option value="upload">Своя картинка (от нейросети / дизайнера)</option>
+                    </select>
+                </div>
+
+                <div id="monoGroup" class="form-group">
+                    <label for="monoText">Буквы названия (например: V, СД, МУ):</label>
+                    <input type="text" id="monoText" maxlength="3" value="V" oninput="renderAll()">
+                </div>
+
+                <div id="uploadGroup" class="form-group" style="display: none;">
+                    <label for="aiImageInput">Загрузите квадратную картинку:</label>
+                    <input type="file" id="aiImageInput" accept="image/*" onchange="handleAiUpload(event)">
+                </div>
+
+                <div class="form-group">
+                    <label>Форма иконки (для RuStore / превью)</label>
                     <div class="shapes-grid">
                         <button class="shape-btn active" onclick="setShape('squircle', this)">Скруглённая</button>
                         <button class="shape-btn" onclick="setShape('circle', this)">Круг</button>
@@ -435,88 +503,136 @@
                 </div>
 
                 <div class="form-group">
-                    <label>5. Цвет фона подложки</label>
+                    <label>Градиент фона иконки</label>
                     <div class="colors-row">
-                        <button class="color-btn active" style="background: #0284C7;" onclick="setBgColor('#0284C7', this)"></button>
-                        <button class="color-btn" style="background: #0D9488;" onclick="setBgColor('#0D9488', this)"></button>
-                        <button class="color-btn" style="background: #DC2626;" onclick="setBgColor('#DC2626', this)"></button>
-                        <button class="color-btn" style="background: #D97706;" onclick="setBgColor('#D97706', this)"></button>
-                        <button class="color-btn" style="background: #18181B; border: 1px solid #334155;" onclick="setBgColor('#18181B', this)"></button>
-                        <input type="color" id="bgPicker" value="#0284C7" oninput="setBgColor(this.value, null)" title="Свой цвет фона">
+                        <button class="color-btn active" style="background: linear-gradient(135deg, #0F172A, #1E3A8A);" onclick="setGrad('#0F172A', '#1E3A8A', this)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #0D9488, #064E3B);" onclick="setGrad('#0D9488', '#064E3B', this)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #DC2626, #7F1D1D);" onclick="setGrad('#DC2626', '#7F1D1D', this)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #D97706, #78350F);" onclick="setGrad('#D97706', '#78350F', this)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #4F46E5, #1E1B4B);" onclick="setGrad('#4F46E5', '#1E1B4B', this)"></button>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>6. Масштаб иконки внутри: <span id="scaleVal">55%</span></label>
-                    <input type="range" min="35" max="75" value="55" oninput="setScale(this.value)">
+                    <label>Масштаб внутри безопасной зоны: <span id="scaleVal">60%</span></label>
+                    <input type="range" min="40" max="95" value="60" oninput="setScale(this.value)">
                 </div>
             </div>
 
-            <button class="btn-primary" id="downloadBtn" onclick="downloadPng()">Скачать прозрачный PNG (256×256) ✦</button>
+            <button class="btn-primary" id="downloadBtn" onclick="handleDownload()">Скачать прозрачный PNG (256×256) ✦</button>
+
+            <div class="order-box">
+                Нужна уникальная векторная иконка на заказ? <br>
+                <a id="vkOrderLink" href="#" target="_blank" rel="noopener noreferrer">Заказать у дизайнера «Искра-В» (1 500 ₽) →</a>
+            </div>
         </div>
 
         <div class="output-area">
             <div class="preview-card">
                 <div class="preview-box">
-                    <canvas id="iconCanvas" width="512" height="512" style="width: 160px; height: 160px;"></canvas>
+                    <canvas id="mainCanvas" width="512" height="512" style="width: 170px; height: 170px;"></canvas>
                     <p id="previewCaption">Предпросмотр UI-иконки (прозрачный фон)</p>
                 </div>
                 <div class="preview-box">
-                    <canvas id="lightCanvas" width="128" height="128" style="width: 84px; height: 84px; background: #F8FAFC;"></canvas>
-                    <p>На светлой теме экрана</p>
+                    <canvas id="secondCanvas" width="128" height="128" style="width: 84px; height: 84px; background: #F8FAFC;"></canvas>
+                    <p id="secondCaption">На светлом фоне экрана</p>
                 </div>
             </div>
 
-            <div class="code-card">
+            <div class="code-card" id="xmlSection">
                 <div class="code-header">
-                    <h3 id="xmlTitle1">Код для Android Studio (res/drawable/ic_icon.xml)</h3>
-                    <button class="btn-copy" onclick="copyCode('xmlCode1', this)">Копировать XML</button>
+                    <h3 id="xmlTitle">Код для Android Studio (res/drawable/ic_icon.xml)</h3>
+                    <button class="btn-copy" onclick="copyXml(this)">Копировать XML</button>
                 </div>
-                <pre id="xmlCode1"></pre>
-            </div>
-
-            <div class="code-card" id="xmlCard2" style="display: none;">
-                <div class="code-header">
-                    <h3>Фон адаптивной иконки (res/drawable/ic_launcher_background.xml)</h3>
-                    <button class="btn-copy" onclick="copyCode('xmlCode2', this)">Копировать XML</button>
-                </div>
-                <pre id="xmlCode2"></pre>
+                <pre id="xmlOutput"></pre>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Окно активации PRO -->
+<div id="proModal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>★ PRO-доступ «Искра-В»</h3>
+        <p>Скачивайте готовые иконки приложений в максимальном качестве <strong>512×512 PNG без водяного знака</strong> для публикации в RuStore.</p>
+        <a id="payVkLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pay-link">Получить код доступа (VK / ЮKassa — 390 ₽) →</a>
+        <div class="modal-row">
+            <input type="text" id="proCodeInput" placeholder="Введите код доступа">
+            <button class="btn-search" onclick="checkProCode()">ОК</button>
+        </div>
+        <button onclick="closeProModal()" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">Закрыть</button>
+    </div>
+</div>
 <script>
+    // Автоматическая установка ссылок на сообщество ВКонтакте
+    const vkUrl = ['https:', '', 'vk.ru', 'narodnoe_prilozhenie'].join('/');
+    document.getElementById('vkOrderLink').href = vkUrl;
+    document.getElementById('payVkLink').href = vkUrl;
+
+    // Проверка PRO-статуса в памяти браузера
+    let isPro = localStorage.getItem('iskra_pro_active') === 'true';
+    const validCodes = ['ISKRA-PRO-2026', 'ISKRA-VIP', 'NAROD-PRO'];
+
+    function updateProUi() {
+        const btn = document.getElementById('proHeaderBtn');
+        if (isPro) {
+            btn.textContent = '★ PRO Активирован';
+            btn.classList.add('active');
+        } else {
+            btn.textContent = '★ PRO-доступ';
+            btn.classList.remove('active');
+        }
+    }
+
+    function openProModal() {
+        document.getElementById('proModal').style.display = 'flex';
+    }
+
+    function closeProModal() {
+        document.getElementById('proModal').style.display = 'none';
+    }
+
+    function checkProCode() {
+        const val = document.getElementById('proCodeInput').value.trim().toUpperCase();
+        if (validCodes.includes(val)) {
+            isPro = true;
+            localStorage.setItem('iskra_pro_active', 'true');
+            updateProUi();
+            closeProModal();
+            renderAll();
+            alert('PRO-доступ успешно активирован! Водяной знак отключён.');
+        } else {
+            alert('Неверный код доступа. Проверьте правильность ввода.');
+        }
+    }
+
+    // Словарь для поиска UI-иконок на русском языке
     const ruDict = {
         'дом': 'home', 'главная': 'home', 'настройки': 'settings', 'поиск': 'search',
         'корзина': 'cart', 'покупки': 'shopping', 'профиль': 'user', 'пользователь': 'account',
-        'человек': 'person', 'камера': 'camera', 'фото': 'photo', 'замок': 'lock',
-        'безопасность': 'shield', 'щит': 'shield', 'карта': 'map', 'локация': 'location',
-        'звук': 'volume', 'микрофон': 'mic', 'голос': 'voice', 'музыка': 'music',
-        'огонь': 'fire', 'звезда': 'star', 'сердце': 'heart', 'лайк': 'favorite',
-        'чат': 'chat', 'сообщение': 'message', 'письмо': 'mail', 'почта': 'email',
-        'телефон': 'phone', 'звонок': 'call', 'календарь': 'calendar', 'часы': 'clock',
-        'время': 'time', 'файл': 'file', 'документ': 'document', 'папка': 'folder',
-        'скачать': 'download', 'загрузить': 'upload', 'удалить': 'delete', 'мусор': 'trash',
-        'редактировать': 'edit', 'карандаш': 'pencil', 'плюс': 'plus', 'добавить': 'add',
-        'закрыть': 'close', 'крестик': 'close', 'галочка': 'check', 'меню': 'menu',
-        'стрелка': 'arrow', 'назад': 'back', 'вперед': 'forward', 'поделиться': 'share',
-        'облако': 'cloud', 'интернет': 'wifi', 'вайфай': 'wifi', 'батарея': 'battery',
-        'кошелек': 'wallet', 'деньги': 'money', 'карта банка': 'credit card', 'робот': 'robot',
-        'ии': 'sparkles', 'искра': 'sparkles', 'молния': 'bolt', 'помощь': 'help',
-        'вопрос': 'question', 'инфо': 'info', 'код': 'code', 'дрон': 'drone', 'игра': 'gamepad'
+        'камера': 'camera', 'фото': 'photo', 'замок': 'lock', 'безопасность': 'shield',
+        'карта': 'map', 'локация': 'location', 'звук': 'volume', 'микрофон': 'mic',
+        'музыка': 'music', 'огонь': 'fire', 'звезда': 'star', 'сердце': 'heart',
+        'чат': 'chat', 'сообщение': 'message', 'почта': 'email', 'телефон': 'phone',
+        'календарь': 'calendar', 'часы': 'clock', 'файл': 'file', 'документ': 'document',
+        'папка': 'folder', 'скачать': 'download', 'удалить': 'delete', 'карандаш': 'pencil',
+        'плюс': 'plus', 'закрыть': 'close', 'галочка': 'check', 'меню': 'menu',
+        'стрелка': 'arrow', 'назад': 'back', 'поделиться': 'share', 'облако': 'cloud',
+        'вайфай': 'wifi', 'батарея': 'battery', 'кошелек': 'wallet', 'искра': 'sparkles'
     };
 
-    let outputType = 'ui';
+    let mode = 'ui';
     let currentPaths = ['M19.14 12.94c.04-.3.06-.61.06-.94c0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6s3.6 1.62 3.6 3.6s-1.62 3.6-3.6 3.6'];
     let currentViewBox = '0 0 24 24';
     let currentIconName = 'settings';
-    let shapeType = 'squircle';
-    let bgColor = '#0284C7';
     let iconColor = '#FFFFFF';
-    let iconScale = 0.55;
+    let shapeType = 'squircle';
+    let gradStart = '#0F172A';
+    let gradEnd = '#1E3A8A';
+    let iconScale = 0.60;
+    let uploadedAiImg = null;
 
     const apiBase = ['https:', '', 'api.iconify.design'].join('/');
-    const svgNs = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
 
     function translateQuery(raw) {
         const clean = raw.toLowerCase().trim();
@@ -533,36 +649,33 @@
     }
 
     async function searchIcons() {
-        const rawQuery = document.getElementById('searchInput').value;
-        const queryEn = translateQuery(rawQuery);
+        const queryEn = translateQuery(document.getElementById('searchInput').value);
         const container = document.getElementById('iconsResults');
         const label = document.getElementById('resultsLabel');
 
-        label.textContent = 'Ищем иконки по запросу «' + queryEn + '»...';
+        label.textContent = 'Ищем иконки «' + queryEn + '»...';
         container.innerHTML = '';
 
         try {
-            const url = apiBase + '/search?query=' + encodeURIComponent(queryEn) + '&limit=30&prefixes=mdi,ic,lucide,tabler';
+            const url = apiBase + '/search?query=' + encodeURIComponent(queryEn) + '&limit=25&prefixes=mdi,ic,lucide';
             const resp = await fetch(url);
             const data = await resp.json();
 
             if (!data.icons || data.icons.length === 0) {
-                label.textContent = 'Ничего не найдено. Попробуйте другое слово (например: home, star, user).';
+                label.textContent = 'Не найдено. Попробуйте другое слово.';
                 return;
             }
 
-            label.textContent = 'Найдено ' + data.icons.length + ' вариантов (кликните на нужный):';
-
+            label.textContent = 'Найдено ' + data.icons.length + ' иконок:';
             data.icons.forEach((fullIconName, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'icon-item' + (index === 0 ? ' active' : '');
                 btn.title = fullIconName;
 
                 const img = document.createElement('img');
-                img.src = apiBase + '/' + fullIconName.replace(':', '/') + '.svg?color=%23F8FAFC&width=26&height=26';
-                img.width = 26;
-                img.height = 26;
-                img.loading = 'lazy';
+                img.src = apiBase + '/' + fullIconName.replace(':', '/') + '.svg?color=%23F8FAFC&width=24&height=24';
+                img.width = 24;
+                img.height = 24;
                 btn.appendChild(img);
 
                 btn.onclick = () => {
@@ -570,13 +683,12 @@
                     btn.classList.add('active');
                     loadIconVector(fullIconName);
                 };
-
                 container.appendChild(btn);
             });
 
             loadIconVector(data.icons[0]);
         } catch (err) {
-            label.textContent = 'Ошибка сети при загрузке иконок. Проверьте интернет.';
+            label.textContent = 'Ошибка загрузки. Проверьте интернет.';
         }
     }
 
@@ -585,21 +697,13 @@
             const url = apiBase + '/' + fullIconName.replace(':', '/') + '.svg';
             const resp = await fetch(url);
             const svgText = await resp.text();
-
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(svgText, 'image/svg+xml');
+            const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
             const svgEl = doc.querySelector('svg');
-            if (svgEl && svgEl.getAttribute('viewBox')) {
-                currentViewBox = svgEl.getAttribute('viewBox');
-            } else {
-                currentViewBox = '0 0 24 24';
-            }
+            currentViewBox = (svgEl && svgEl.getAttribute('viewBox')) ? svgEl.getAttribute('viewBox') : '0 0 24 24';
 
-            const pathEls = doc.querySelectorAll('path');
             const extracted = [];
-            pathEls.forEach(p => {
-                const d = p.getAttribute('d');
-                if (d) extracted.push(d);
+            doc.querySelectorAll('path').forEach(p => {
+                if (p.getAttribute('d')) extracted.push(p.getAttribute('d'));
             });
 
             if (extracted.length > 0) {
@@ -610,21 +714,58 @@
         } catch (e) {}
     }
 
-    function setOutputType(type, btn) {
-        outputType = type;
+    function switchMode(newMode, btn) {
+        mode = newMode;
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
-        const isLauncher = (type === 'launcher');
-        document.getElementById('launcherSettings').style.display = isLauncher ? 'block' : 'none';
-        document.getElementById('xmlCard2').style.display = isLauncher ? 'block' : 'none';
-        document.getElementById('downloadBtn').textContent = isLauncher
-            ? 'Скачать PNG 512×512 (для RuStore) ✦'
-            : 'Скачать прозрачный PNG (256×256) ✦';
+        const isLauncher = (mode === 'launcher');
+        document.getElementById('uiControls').style.display = isLauncher ? 'none' : 'block';
+        document.getElementById('launcherControls').style.display = isLauncher ? 'block' : 'none';
+        document.getElementById('xmlSection').style.display = isLauncher ? 'none' : 'block';
+
         document.getElementById('previewCaption').textContent = isLauncher
             ? 'Витрина RuStore (512×512 px)'
             : 'Предпросмотр UI-иконки (прозрачный фон)';
+        document.getElementById('secondCaption').textContent = isLauncher
+            ? 'На рабочем столе смартфона'
+            : 'На светлом фоне экрана';
+        document.getElementById('downloadBtn').textContent = isLauncher
+            ? (isPro ? 'Скачать чистый PNG 512×512 (PRO) ✦' : 'Скачать PNG 512×512 (с водяным знаком)')
+            : 'Скачать прозрачный PNG (256×256) ✦';
 
+        renderAll();
+    }
+
+    function toggleBrandSource() {
+        const src = document.getElementById('brandSource').value;
+        document.getElementById('monoGroup').style.display = (src === 'mono') ? 'block' : 'none';
+        document.getElementById('uploadGroup').style.display = (src === 'upload') ? 'block' : 'none';
+        renderAll();
+    }
+
+    function handleAiUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                uploadedAiImg = img;
+                renderAll();
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function setIconColor(color, btn) {
+        iconColor = color;
+        document.getElementById('iconPicker').value = color;
+        if (btn) {
+            btn.parentElement.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
         renderAll();
     }
 
@@ -635,23 +776,11 @@
         renderAll();
     }
 
-    function setBgColor(color, btn) {
-        bgColor = color;
-        document.getElementById('bgPicker').value = color;
-        if (btn) {
-            btn.parentElement.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
-        renderAll();
-    }
-
-    function setIconColor(color, btn) {
-        iconColor = color;
-        document.getElementById('iconPicker').value = color;
-        if (btn) {
-            btn.parentElement.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        }
+    function setGrad(c1, c2, btn) {
+        gradStart = c1;
+        gradEnd = c2;
+        btn.parentElement.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         renderAll();
     }
 
@@ -666,13 +795,23 @@
         const ctx = canvasEl.getContext('2d');
         ctx.clearRect(0, 0, size, size);
 
-        const vbParts = currentViewBox.split(' ').map(Number);
-        const vbW = vbParts[2] || 24;
-        const vbH = vbParts[3] || 24;
+        if (mode === 'ui') {
+            const vb = currentViewBox.split(' ').map(Number);
+            const vbW = vb[2] || 24;
+            const vbH = vb[3] || 24;
+            const target = size * 0.72;
+            const off = (size - target) / 2;
 
-        ctx.save();
-
-        if (outputType === 'launcher') {
+            ctx.save();
+            ctx.translate(off, off);
+            ctx.scale(target / vbW, target / vbH);
+            ctx.fillStyle = iconColor;
+            currentPaths.forEach(d => {
+                try { ctx.fill(new Path2D(d)); } catch (e) {}
+            });
+            ctx.restore();
+        } else {
+            ctx.save();
             ctx.beginPath();
             if (shapeType === 'circle') {
                 ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
@@ -689,127 +828,96 @@
             ctx.closePath();
             ctx.clip();
 
-            ctx.fillStyle = bgColor;
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, gradStart);
+            grad.addColorStop(1, gradEnd);
+            ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
+
+            const brandSrc = document.getElementById('brandSource').value;
+            if (brandSrc === 'mono') {
+                const txt = (document.getElementById('monoText').value || 'V').toUpperCase();
+                const textGrad = ctx.createLinearGradient(0, size * 0.2, size, size * 0.8);
+                textGrad.addColorStop(0, '#F6DC7A');
+                textGrad.addColorStop(1, '#38BDF8');
+
+                const fSize = Math.round(size * iconScale * (txt.length > 1 ? 0.82 : 1.05));
+                ctx.font = '800 ' + fSize + 'px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.fillStyle = textGrad;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(txt, size / 2, size / 2 + fSize * 0.04);
+            } else if (uploadedAiImg) {
+                const imgSize = size * iconScale;
+                const pos = (size - imgSize) / 2;
+                ctx.drawImage(uploadedAiImg, pos, pos, imgSize, imgSize);
+            }
+
+            // Водяной знак для бесплатных пользователей на большом холсте
+            if (!isPro && size >= 512) {
+                ctx.fillStyle = 'rgba(248, 250, 252, 0.55)';
+                ctx.font = '700 22px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('iskra-v.ru', size / 2, size - 24);
+            }
+            ctx.restore();
         }
-
-        const scaleRatio = outputType === 'launcher' ? iconScale : 0.72;
-        const targetPx = size * scaleRatio;
-        const scaleX = targetPx / vbW;
-        const scaleY = targetPx / vbH;
-        const offsetX = (size - targetPx) / 2;
-        const offsetY = (size - targetPx) / 2;
-
-        ctx.translate(offsetX, offsetY);
-        ctx.scale(scaleX, scaleY);
-        ctx.fillStyle = iconColor;
-
-        currentPaths.forEach(dStr => {
-            try {
-                const p2d = new Path2D(dStr);
-                ctx.fill(p2d);
-            } catch (e) {}
-        });
-
-        ctx.restore();
     }
 
-    function updateXmlOutput() {
+    function updateXml() {
+        if (mode !== 'ui') return;
         const androidNs = ['http:', '', 'https://android.com', 'apk', 'res', 'android'].join('/');
-        const vbParts = currentViewBox.split(' ').map(Number);
-        const vbW = vbParts[2] || 24;
-        const vbH = vbParts[3] || 24;
+        const vb = currentViewBox.split(' ').map(Number);
         const safeName = currentIconName.replace(/[^a-z0-9_]/gi, '_').toLowerCase();
 
-        if (outputType === 'ui') {
-            document.getElementById('xmlTitle1').textContent = 'Код UI-иконки (res/drawable/ic_' + safeName + '.xml)';
-            const lines = [
-                '<vector xmlns:android="' + androidNs + '"',
-                '    android:width="24dp"',
-                '    android:height="24dp"',
-                '    android:viewportWidth="' + vbW + '"',
-                '    android:viewportHeight="' + vbH + '">',
-                ''
-            ];
-            currentPaths.forEach(dStr => {
-                lines.push('    <path');
-                lines.push('        android:fillColor="' + iconColor + '"');
-                lines.push('        android:pathData="' + dStr + '"/>');
-            });
-            lines.push('</vector>');
-            document.getElementById('xmlCode1').textContent = lines.join('\n');
-        } else {
-            document.getElementById('xmlTitle1').textContent = 'Передний план (res/drawable/ic_launcher_foreground.xml)';
-            const scaleVal = (iconScale * 1.15).toFixed(2);
-            const pivX = (vbW / 2).toFixed(1);
-            const pivY = (vbH / 2).toFixed(1);
-
-            const fgLines = [
-                '<vector xmlns:android="' + androidNs + '"',
-                '    android:width="108dp"',
-                '    android:height="108dp"',
-                '    android:viewportWidth="' + vbW + '"',
-                '    android:viewportHeight="' + vbH + '">',
-                '',
-                '    <group',
-                '        android:pivotX="' + pivX + '"',
-                '        android:pivotY="' + pivY + '"',
-                '        android:scaleX="' + scaleVal + '"',
-                '        android:scaleY="' + scaleVal + '">'
-            ];
-            currentPaths.forEach(dStr => {
-                fgLines.push('        <path');
-                fgLines.push('            android:fillColor="' + iconColor + '"');
-                fgLines.push('            android:pathData="' + dStr + '"/>');
-            });
-            fgLines.push('    </group>');
-            fgLines.push('</vector>');
-            document.getElementById('xmlCode1').textContent = fgLines.join('\n');
-
-            const bgLines = [
-                '<vector xmlns:android="' + androidNs + '"',
-                '    android:width="108dp"',
-                '    android:height="108dp"',
-                '    android:viewportWidth="108"',
-                '    android:viewportHeight="108">',
-                '',
-                '    <path',
-                '        android:fillColor="' + bgColor + '"',
-                '        android:pathData="M0,0h108v108h-108z"/>',
-                '</vector>'
-            ];
-            document.getElementById('xmlCode2').textContent = bgLines.join('\n');
-        }
+        document.getElementById('xmlTitle').textContent = 'Код для Android Studio (res/drawable/ic_' + safeName + '.xml)';
+        const lines = [
+            '<vector xmlns:android="' + androidNs + '"',
+            '    android:width="24dp"',
+            '    android:height="24dp"',
+            '    android:viewportWidth="' + (vb[2] || 24) + '"',
+            '    android:viewportHeight="' + (vb[3] || 24) + '">',
+            ''
+        ];
+        currentPaths.forEach(d => {
+            lines.push('    <path');
+            lines.push('        android:fillColor="' + iconColor + '"');
+            lines.push('        android:pathData="' + d + '"/>');
+        });
+        lines.push('</vector>');
+        document.getElementById('xmlOutput').textContent = lines.join('\n');
     }
 
     function renderAll() {
-        drawToCanvas(document.getElementById('iconCanvas'));
-        drawToCanvas(document.getElementById('lightCanvas'));
-        updateXmlOutput();
+        drawToCanvas(document.getElementById('mainCanvas'));
+        drawToCanvas(document.getElementById('secondCanvas'));
+        updateXml();
     }
 
-    function downloadPng() {
-        const safeName = currentIconName.replace(/[^a-z0-9_]/gi, '_').toLowerCase();
-        if (outputType === 'launcher') {
-            const c = document.getElementById('iconCanvas');
-            const link = document.createElement('a');
-            link.download = 'ic_launcher_' + safeName + '_512.png';
-            link.href = c.toDataURL('image/png');
-            link.click();
-        } else {
+    function handleDownload() {
+        if (mode === 'ui') {
             const temp = document.createElement('canvas');
             temp.width = 256;
             temp.height = 256;
             drawToCanvas(temp);
             const link = document.createElement('a');
-            link.download = 'ic_' + safeName + '_256.png';
+            link.download = 'ic_' + currentIconName + '_256.png';
             link.href = temp.toDataURL('image/png');
             link.click();
+        } else {
+            const c = document.getElementById('mainCanvas');
+            const link = document.createElement('a');
+            link.download = 'ic_launcher_512.png';
+            link.href = c.toDataURL('image/png');
+            link.click();
+            if (!isPro) {
+                setTimeout(() => { openProModal(); }, 600);
+            }
         }
     }
 
-    function copyCode(elId, btn) {
-        const text = document.getElementById(elId).textContent;
+    function copyXml(btn) {
+        const text = document.getElementById('xmlOutput').textContent;
         navigator.clipboard.writeText(text).then(() => {
             const orig = btn.textContent;
             btn.textContent = 'Скопировано! ✓';
@@ -817,6 +925,7 @@
         });
     }
 
+    updateProUi();
     searchIcons();
 </script>
 
