@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UI-иконки XML и ИИ-генератор иконок 512×512 | Студия «Искра-В»</title>
+    <title>UI-иконки XML и Векторный конструктор иконок 512×512 | Студия «Искра-В»</title>
     <style>
         :root {
             --bg-dark: #0F172A;
@@ -27,24 +27,28 @@
         .pro-btn.active { background: var(--gradient); color: #0F172A; border: none; }
         .back-link { color: var(--blue); text-decoration: none; font-size: 0.95rem; font-weight: 600; }
 
-        .workspace { display: grid; grid-template-columns: 430px 1fr; gap: 26px; align-items: start; }
+        .workspace { display: grid; grid-template-columns: 440px 1fr; gap: 26px; align-items: start; }
         .panel { background: var(--card-bg); border-radius: 16px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.08); }
         .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg-dark); padding: 5px; border-radius: 11px; margin-bottom: 18px; border: 1px solid rgba(148, 163, 184, 0.25); }
         .mode-btn { padding: 10px 6px; background: transparent; border: none; border-radius: 8px; color: var(--text-muted); font-size: 0.83rem; font-weight: 700; cursor: pointer; }
         .mode-btn.active { background: var(--gradient); color: #0F172A; }
 
         .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 6px; font-size: 0.86rem; font-weight: 600; color: var(--gold); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; color: var(--gold); }
+        .pro-tag { background: var(--gold); color: #0F172A; font-size: 0.65rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
         .search-row { display: flex; gap: 8px; }
-        input[type="text"], input[type="file"], select { width: 100%; padding: 10px 12px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.92rem; }
-        input[type="file"] { padding: 7px; font-size: 0.84rem; cursor: pointer; }
+
+        input[type="text"], input[type="file"], select { width: 100%; padding: 10px 12px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.9rem; }
+        input[type="file"] { padding: 7px; font-size: 0.82rem; cursor: pointer; }
         .btn-search { padding: 10px 16px; background: rgba(56, 189, 248, 0.18); border: 1px solid var(--blue); color: var(--blue); border-radius: 9px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-        .btn-search:disabled { opacity: 0.5; cursor: wait; }
 
         .quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .q-tag { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); color: var(--text-muted); font-size: 0.76rem; padding: 3px 9px; border-radius: 6px; cursor: pointer; }
-        .icons-results { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 200px; overflow-y: auto; padding: 6px; background: var(--bg-dark); border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.2); }
-        .icon-item { height: 46px; background: var(--card-bg); border: 1px solid transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .q-tag { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(148, 163, 184, 0.2); color: var(--text-muted); font-size: 0.75rem; padding: 3px 9px; border-radius: 6px; cursor: pointer; }
+        .q-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+        .icons-results { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-height: 175px; overflow-y: auto; padding: 6px; background: var(--bg-dark); border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.2); }
+        .icon-item { height: 44px; background: var(--card-bg); border: 1px solid transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .icon-item.active { border-color: var(--gold); background: rgba(246, 220, 122, 0.15); }
 
         .colors-row { display: flex; gap: 8px; align-items: center; }
@@ -53,7 +57,7 @@
         input[type="color"] { width: 42px; height: 34px; border: none; background: transparent; cursor: pointer; }
 
         .shapes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .shape-btn { padding: 8px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+        .shape-btn { padding: 8px; background: var(--bg-dark); border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px; color: var(--text-main); font-size: 0.83rem; font-weight: 600; cursor: pointer; }
         .shape-btn.active { border-color: var(--gold); color: var(--gold); }
         input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
@@ -84,7 +88,6 @@
     </style>
 </head>
 <body>
-
 <div class="container">
     <header>
         <a href="index.html" class="brand"><span>✦ V</span> Студия «Искра-В» — Иконки и XML</a>
@@ -96,77 +99,78 @@
 
     <div class="workspace">
         <div class="panel">
-            <label>1. Выберите задачу:</label>
+            <label>1. Задача:</label>
             <div class="mode-switch">
-                <button class="mode-btn active" onclick="switchMode('ui', this)">UI-иконки (меню / XML)</button>
-                <button class="mode-btn" onclick="switchMode('launcher', this)">Иконка приложения (512px)</button>
+                <button class="mode-btn active" onclick="switchMode('ui', this)">UI-иконки (XML)</button>
+                <button class="mode-btn" onclick="switchMode('launcher', this)">Логотип (512px)</button>
             </div>
 
-            <!-- БЛОК А: Бесплатный поиск UI-иконок для кнопок и меню -->
+            <div class="form-group">
+                <label for="searchInput">Поиск символа (рус / англ):</label>
+                <div class="search-row">
+                    <input type="text" id="searchInput" value="настройки" onkeydown="if(event.key==='Enter') searchIcons()">
+                    <button class="btn-search" onclick="searchIcons()">Найти</button>
+                </div>
+                <div class="quick-tags">
+                    <span class="q-tag" onclick="quickSearch('дом')">дом</span>
+                    <span class="q-tag" onclick="quickSearch('замок')">замок</span>
+                    <span class="q-tag" onclick="quickSearch('щит')">щит</span>
+                    <span class="q-tag" onclick="quickSearch('сканер')">сканер</span>
+                    <span class="q-tag" onclick="quickSearch('ракета')">ракета</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label id="resultsLabel">Найденные символы:</label>
+                <div class="icons-results" id="iconsResults"></div>
+            </div>
+
             <div id="uiControls">
-                <div class="form-group">
-                    <label for="searchInput">Поиск иконки (на русском или англ.):</label>
-                    <div class="search-row">
-                        <input type="text" id="searchInput" placeholder="настройки, корзина, дом..." value="настройки" onkeydown="if(event.key==='Enter') searchIcons()">
-                        <button class="btn-search" onclick="searchIcons()">Найти</button>
-                    </div>
-                    <div class="quick-tags">
-                        <span class="q-tag" onclick="quickSearch('дом')">дом</span>
-                        <span class="q-tag" onclick="quickSearch('профиль')">профиль</span>
-                        <span class="q-tag" onclick="quickSearch('корзина')">корзина</span>
-                        <span class="q-tag" onclick="quickSearch('камера')">камера</span>
-                        <span class="q-tag" onclick="quickSearch('замок')">замок</span>
-                        <span class="q-tag" onclick="quickSearch('карта')">карта</span>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label id="resultsLabel">Выберите найденную иконку:</label>
-                    <div class="icons-results" id="iconsResults"></div>
-                </div>
-
                 <div class="form-group">
                     <label>Цвет UI-иконки</label>
                     <div class="colors-row">
                         <button class="color-btn active" style="background: #FFFFFF;" onclick="setIconColor('#FFFFFF', this)"></button>
                         <button class="color-btn" style="background: #F6DC7A;" onclick="setIconColor('#F6DC7A', this)"></button>
                         <button class="color-btn" style="background: #38BDF8;" onclick="setIconColor('#38BDF8', this)"></button>
-                        <button class="color-btn" style="background: #0F172A; border: 1px solid #334155;" onclick="setIconColor('#0F172A', this)"></button>
                         <input type="color" id="iconPicker" value="#FFFFFF" oninput="setIconColor(this.value, null)">
                     </div>
                 </div>
             </div>
-            <!-- БЛОК Б: Конструктор брендовой иконки приложения 512x512 -->
-            <div id="launcherControls" style="display: none;">
-                <div class="form-group">
-                    <label for="brandSource">Источник логотипа приложения:</label>
-                    <select id="brandSource" onchange="toggleBrandSource()">
-                        <option value="ai">✨ ИИ-генерация по описанию</option>
-                        <option value="mono">Монограмма (1–3 буквы названия)</option>
-                        <option value="upload">Своя картинка с устройства</option>
-                    </select>
-                </div>
 
-                <div id="aiGroup" class="form-group">
-                    <label for="aiPromptInput">Опишите иконку (на русском или англ.):</label>
-                    <div class="search-row">
-                        <input type="text" id="aiPromptInput" placeholder="щит с замочной скважиной, ракета..." value="щит с оранжевой замочной скважиной">
-                        <button class="btn-search" id="aiGenBtn" onclick="generateAiIcon()">Создать ✦</button>
+            <div id="launcherControls" style="display: none;">
+                <div class="row-2 form-group">
+                    <div>
+                        <label for="frameBadge">Векторная рамка</label>
+                        <select id="frameBadge" onchange="renderAll()">
+                            <option value="none">Без рамки</option>
+                            <option value="shield">Щит</option>
+                            <option value="chat">Облако диалога</option>
+                            <option value="ring">Кольцо с искрой</option>
+                            <option value="hex">Шестигранник</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="centerType">Центр логотипа</label>
+                        <select id="centerType" onchange="toggleCenterType()">
+                            <option value="symbol">Символ из поиска</option>
+                            <option value="mono">Буквы (1–3)</option>
+                            <option value="upload">Своё фото</option>
+                        </select>
                     </div>
                 </div>
 
                 <div id="monoGroup" class="form-group" style="display: none;">
-                    <label for="monoText">Буквы названия (например: V, СД, МУ):</label>
+                    <label for="monoText">Буквы названия:</label>
                     <input type="text" id="monoText" maxlength="3" value="V" oninput="renderAll()">
                 </div>
 
                 <div id="uploadGroup" class="form-group" style="display: none;">
-                    <label for="aiImageInput">Загрузите квадратную картинку:</label>
-                    <input type="file" id="aiImageInput" accept="image/*" onchange="handleAiUpload(event)">
+                    <label for="customImgInput">Загрузить файл:</label>
+                    <input type="file" id="customImgInput" accept="image/*" onchange="handleImgUpload(event)">
                 </div>
 
                 <div class="form-group">
-                    <label>Форма иконки (для RuStore / превью)</label>
+                    <label>Обрезка краёв (512px)</label>
                     <div class="shapes-grid">
                         <button class="shape-btn active" onclick="setShape('squircle', this)">Скруглённая</button>
                         <button class="shape-btn" onclick="setShape('circle', this)">Круг</button>
@@ -175,27 +179,24 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Градиент фона иконки</label>
+                    <label>Градиент фона</label>
                     <div class="colors-row">
-                        <button class="color-btn active" style="background: linear-gradient(135deg, #0F172A, #1E3A8A);" onclick="setGrad('#0F172A', '#1E3A8A', this)"></button>
-                        <button class="color-btn" style="background: linear-gradient(135deg, #0D9488, #064E3B);" onclick="setGrad('#0D9488', '#064E3B', this)"></button>
-                        <button class="color-btn" style="background: linear-gradient(135deg, #DC2626, #7F1D1D);" onclick="setGrad('#DC2626', '#7F1D1D', this)"></button>
-                        <button class="color-btn" style="background: linear-gradient(135deg, #D97706, #78350F);" onclick="setGrad('#D97706', '#78350F', this)"></button>
-                        <button class="color-btn" style="background: linear-gradient(135deg, #4F46E5, #1E1B4B);" onclick="setGrad('#4F46E5', '#1E1B4B', this)"></button>
+                        <button class="color-btn active" style="background: linear-gradient(135deg, #0F172A, #1E293B);" onclick="setGrad('#0F172A', '#1E293B', this)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #0F172A, #1E3A8A);" onclick="setGrad('#0F172A', '#1E3A8A', this)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #064E3B, #0F172A);" onclick="setGrad('#064E3B', '#0F172A', this)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #7C2D12, #0F172A);" onclick="setGrad('#7C2D12', '#0F172A', this)"></button>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Масштаб внутри безопасной зоны: <span id="scaleVal">75%</span></label>
-                    <input type="range" min="40" max="100" value="75" oninput="setScale(this.value)">
+                    <label>Масштаб центра: <span id="scaleVal">55%</span></label>
+                    <input type="range" min="35" max="85" value="55" oninput="setScale(this.value)">
                 </div>
             </div>
 
-            <button class="btn-primary" id="downloadBtn" onclick="handleDownload()">Скачать прозрачный PNG (256×256) ✦</button>
-
+            <button class="btn-primary" id="downloadBtn" onclick="handleDownload()">Скачать PNG (256×256) ✦</button>
             <div class="order-box">
-                Нужна уникальная векторная иконка на заказ? <br>
-                <a id="vkOrderLink" href="#" target="_blank" rel="noopener noreferrer">Заказать у дизайнера «Искра-В» (1 500 ₽) →</a>
+                Нужен уникальный логотип под ключ? <a id="vkOrderLink" href="#" target="_blank">Заказать (1 500 ₽) →</a>
             </div>
         </div>
 
@@ -203,17 +204,17 @@
             <div class="preview-card">
                 <div class="preview-box">
                     <canvas id="mainCanvas" width="512" height="512" style="width: 170px; height: 170px;"></canvas>
-                    <p id="previewCaption">Предпросмотр UI-иконки (прозрачный фон)</p>
+                    <p id="previewCaption">Предпросмотр UI-иконки</p>
                 </div>
                 <div class="preview-box">
                     <canvas id="secondCanvas" width="128" height="128" style="width: 84px; height: 84px; background: #F8FAFC;"></canvas>
-                    <p id="secondCaption">На светлом фоне экрана</p>
+                    <p id="secondCaption">На светлом фоне</p>
                 </div>
             </div>
 
             <div class="code-card" id="xmlSection">
                 <div class="code-header">
-                    <h3 id="xmlTitle">Код для Android Studio (res/drawable/ic_icon.xml)</h3>
+                    <h3 id="xmlTitle">Android XML (res/drawable/ic_icon.xml)</h3>
                     <button class="btn-copy" onclick="copyXml(this)">Копировать XML</button>
                 </div>
                 <pre id="xmlOutput"></pre>
@@ -222,14 +223,13 @@
     </div>
 </div>
 
-<!-- Окно активации PRO -->
 <div id="proModal" class="modal-overlay">
     <div class="modal-box">
         <h3>★ PRO-доступ «Искра-В»</h3>
-        <p>Скачивайте сгенерированные ИИ и брендовые иконки в качестве <strong>512×512 PNG без водяного знака</strong> для публикации в RuStore.</p>
-        <a id="payVkLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-pay-link">Получить код доступа (VK / ЮKassa — 390 ₽) →</a>
+        <p>Скачивайте готовые логотипы <strong>512×512 PNG без водяного знака</strong> для RuStore.</p>
+        <a id="payVkLink" href="#" target="_blank" class="btn-pay-link">Получить код доступа (390 ₽) →</a>
         <div class="modal-row">
-            <input type="text" id="proCodeInput" placeholder="Введите код доступа">
+            <input type="text" id="proCodeInput" placeholder="Код доступа">
             <button class="btn-search" onclick="checkProCode()">ОК</button>
         </div>
         <button onclick="closeProModal()" style="background:none; border:none; color:var(--text-muted); cursor:pointer;">Закрыть</button>
@@ -254,13 +254,8 @@
         }
     }
 
-    function openProModal() {
-        document.getElementById('proModal').style.display = 'flex';
-    }
-
-    function closeProModal() {
-        document.getElementById('proModal').style.display = 'none';
-    }
+    function openProModal() { document.getElementById('proModal').style.display = 'flex'; }
+    function closeProModal() { document.getElementById('proModal').style.display = 'none'; }
 
     function checkProCode() {
         const val = document.getElementById('proCodeInput').value.trim().toUpperCase();
@@ -270,29 +265,20 @@
             updateProUi();
             closeProModal();
             renderAll();
-            alert('PRO-доступ успешно активирован! Водяной знак отключён.');
+            alert('PRO-доступ активирован! Водяной знак отключён.');
         } else {
-            alert('Неверный код доступа. Проверьте правильность ввода.');
+            alert('Неверный код доступа.');
         }
     }
 
     const ruDict = {
         'дом': 'home', 'главная': 'home', 'настройки': 'settings', 'поиск': 'search',
-        'корзина': 'cart', 'покупки': 'shopping', 'профиль': 'user', 'пользователь': 'account',
-        'камера': 'camera', 'фото': 'photo', 'замок': 'lock', 'замочная скважина': 'keyhole',
-        'безопасность': 'shield', 'щит': 'shield', 'карта': 'map', 'локация': 'location',
-        'звук': 'volume', 'микрофон': 'mic', 'музыка': 'music', 'огонь': 'fire',
-        'звезда': 'star', 'сердце': 'heart', 'чат': 'chat', 'облако диалога': 'speech bubble',
-        'сообщение': 'message', 'почта': 'email', 'телефон': 'phone', 'календарь': 'calendar',
-        'часы': 'clock', 'файл': 'file', 'документ': 'document', 'сканер': 'scanner',
-        'папка': 'folder', 'скачать': 'download', 'удалить': 'delete', 'карандаш': 'pencil',
-        'плюс': 'plus', 'закрыть': 'close', 'галочка': 'check', 'меню': 'menu',
-        'стрелка': 'arrow', 'назад': 'back', 'поделиться': 'share', 'облако': 'cloud',
-        'вайфай': 'wifi', 'батарея': 'battery', 'кошелек': 'wallet', 'искра': 'spark',
-        'ракета': 'rocket', 'дрон': 'drone', 'таблетка': 'pill', 'пульс': 'heartbeat',
-        'книга': 'book', 'оранжевый': 'orange', 'оранжевой': 'orange', 'синий': 'blue',
-        'синей': 'blue', 'голубой': 'cyan', 'зеленый': 'green', 'красный': 'red',
-        'золотой': 'gold', 'черный': 'black', 'белый': 'white'
+        'корзина': 'cart', 'профиль': 'user', 'камера': 'camera', 'замок': 'lock',
+        'щит': 'shield', 'карта': 'map', 'звук': 'volume', 'микрофон': 'mic',
+        'музыка': 'music', 'огонь': 'fire', 'звезда': 'star', 'сердце': 'heart',
+        'чат': 'chat', 'почта': 'email', 'телефон': 'phone', 'файл': 'file',
+        'документ': 'document', 'сканер': 'scanner', 'облако': 'cloud', 'искра': 'spark',
+        'ракета': 'rocket', 'дрон': 'drone', 'пульс': 'heartbeat', 'книга': 'book'
     };
 
     let mode = 'ui';
@@ -302,20 +288,16 @@
     let iconColor = '#FFFFFF';
     let shapeType = 'squircle';
     let gradStart = '#0F172A';
-    let gradEnd = '#1E3A8A';
-    let iconScale = 0.75;
-    let uploadedAiImg = null;
+    let gradEnd = '#1E293B';
+    let iconScale = 0.55;
+    let uploadedCustomImg = null;
 
     const apiBase = ['https:', '', 'api.iconify.design'].join('/');
 
     function translateQuery(raw) {
         let res = raw.toLowerCase().trim();
-        const keys = Object.keys(ruDict).sort((a, b) => b.length - a.length);
-        for (let i = 0; i < keys.length; i++) {
-            const k = keys[i];
-            if (res.includes(k)) {
-                res = res.split(k).join(ruDict[k]);
-            }
+        for (const k in ruDict) {
+            if (res.includes(k)) res = res.split(k).join(ruDict[k]);
         }
         return res || 'settings';
     }
@@ -330,7 +312,7 @@
         const container = document.getElementById('iconsResults');
         const label = document.getElementById('resultsLabel');
 
-        label.textContent = 'Ищем иконки «' + queryEn + '»...';
+        label.textContent = 'Ищем «' + queryEn + '»...';
         container.innerHTML = '';
 
         try {
@@ -343,7 +325,7 @@
                 return;
             }
 
-            label.textContent = 'Найдено ' + data.icons.length + ' иконок:';
+            label.textContent = 'Найдено ' + data.icons.length + ' символов:';
             data.icons.forEach((fullIconName, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'icon-item' + (index === 0 ? ' active' : '');
@@ -365,7 +347,7 @@
 
             loadIconVector(data.icons[0]);
         } catch (err) {
-            label.textContent = 'Ошибка загрузки. Проверьте интернет.';
+            label.textContent = 'Ошибка загрузки.';
         }
     }
 
@@ -401,68 +383,29 @@
         document.getElementById('launcherControls').style.display = isLauncher ? 'block' : 'none';
         document.getElementById('xmlSection').style.display = isLauncher ? 'none' : 'block';
 
-        document.getElementById('previewCaption').textContent = isLauncher
-            ? 'Витрина RuStore (512×512 px)'
-            : 'Предпросмотр UI-иконки (прозрачный фон)';
-        document.getElementById('secondCaption').textContent = isLauncher
-            ? 'На рабочем столе смартфона'
-            : 'На светлом фоне экрана';
+        document.getElementById('previewCaption').textContent = isLauncher ? 'Витрина RuStore (512×512 px)' : 'Предпросмотр UI-иконки';
+        document.getElementById('secondCaption').textContent = isLauncher ? 'На рабочем столе' : 'На светлом фоне';
         document.getElementById('downloadBtn').textContent = isLauncher
             ? (isPro ? 'Скачать чистый PNG 512×512 (PRO) ✦' : 'Скачать PNG 512×512 (с водяным знаком)')
-            : 'Скачать прозрачный PNG (256×256) ✦';
+            : 'Скачать PNG (256×256) ✦';
 
         renderAll();
     }
 
-    function toggleBrandSource() {
-        const src = document.getElementById('brandSource').value;
-        document.getElementById('aiGroup').style.display = (src === 'ai') ? 'block' : 'none';
-        document.getElementById('monoGroup').style.display = (src === 'mono') ? 'block' : 'none';
-        document.getElementById('uploadGroup').style.display = (src === 'upload') ? 'block' : 'none';
+    function toggleCenterType() {
+        const val = document.getElementById('centerType').value;
+        document.getElementById('monoGroup').style.display = (val === 'mono') ? 'block' : 'none';
+        document.getElementById('uploadGroup').style.display = (val === 'upload') ? 'block' : 'none';
         renderAll();
     }
 
-    function generateAiIcon() {
-        const rawPrompt = document.getElementById('aiPromptInput').value.trim();
-        if (!rawPrompt) return;
-
-        const btn = document.getElementById('aiGenBtn');
-        const origText = btn.textContent;
-        btn.textContent = 'Рисую...';
-        btn.disabled = true;
-
-        const enDesc = translateQuery(rawPrompt);
-        const stylePrompt = enDesc + ', minimalist flat vector app icon, dark slate background #0F172A, centered bold emblem, clean modern UI, no text, high contrast';
-        const seed = Math.floor(Math.random() * 100000);
-        const aiDomain = ['https:', '', 'image.pollinations.ai', 'prompt'].join('/');
-        const fullUrl = aiDomain + '/' + encodeURIComponent(stylePrompt) + '?width=512&height=512&nologo=true&seed=' + seed;
-
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = function() {
-            uploadedAiImg = img;
-            btn.textContent = origText;
-            btn.disabled = false;
-            renderAll();
-        };
-        img.onerror = function() {
-            btn.textContent = origText;
-            btn.disabled = false;
-            alert('Не удалось сгенерировать картинку. Попробуйте нажать «Создать» ещё раз.');
-        };
-        img.src = fullUrl;
-    }
-
-    function handleAiUpload(event) {
+    function handleImgUpload(event) {
         const file = event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = function(e) {
             const img = new Image();
-            img.onload = function() {
-                uploadedAiImg = img;
-                renderAll();
-            };
+            img.onload = function() { uploadedCustomImg = img; renderAll(); };
             img.src = e.target.result;
         };
         reader.readAsDataURL(file);
@@ -498,6 +441,68 @@
         document.getElementById('scaleVal').textContent = val + '%';
         renderAll();
     }
+    function drawVectorFrame(ctx, size, badgeType) {
+        if (badgeType === 'none') return;
+        const brandGrad = ctx.createLinearGradient(size * 0.15, size * 0.15, size * 0.85, size * 0.85);
+        brandGrad.addColorStop(0, '#F6DC7A');
+        brandGrad.addColorStop(1, '#38BDF8');
+
+        ctx.save();
+        ctx.strokeStyle = brandGrad;
+        ctx.lineWidth = size * 0.045;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.35)';
+        ctx.shadowBlur = size * 0.05;
+
+        const c = size / 2;
+        if (badgeType === 'shield') {
+            ctx.beginPath();
+            ctx.moveTo(c, size * 0.16);
+            ctx.lineTo(size * 0.80, size * 0.27);
+            ctx.lineTo(size * 0.80, size * 0.50);
+            ctx.quadraticCurveTo(size * 0.80, size * 0.72, c, size * 0.85);
+            ctx.quadraticCurveTo(size * 0.20, size * 0.72, size * 0.20, size * 0.50);
+            ctx.lineTo(size * 0.20, size * 0.27);
+            ctx.closePath();
+            ctx.stroke();
+        } else if (badgeType === 'chat') {
+            ctx.beginPath();
+            ctx.ellipse(c, size * 0.48, size * 0.34, size * 0.28, 0, 0.72 * Math.PI, 0.52 * Math.PI);
+            ctx.lineTo(size * 0.22, size * 0.80);
+            ctx.closePath();
+            ctx.stroke();
+        } else if (badgeType === 'ring') {
+            ctx.beginPath();
+            ctx.arc(c, c, size * 0.34, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = '#F6DC7A';
+            ctx.beginPath();
+            const sx = size * 0.76, sy = size * 0.24, sr = size * 0.07;
+            ctx.moveTo(sx, sy - sr);
+            ctx.lineTo(sx + sr * 0.3, sy - sr * 0.3);
+            ctx.lineTo(sx + sr, sy);
+            ctx.lineTo(sx + sr * 0.3, sy + sr * 0.3);
+            ctx.lineTo(sx, sy + sr);
+            ctx.lineTo(sx - sr * 0.3, sy + sr * 0.3);
+            ctx.lineTo(sx - sr, sy);
+            ctx.lineTo(sx - sr * 0.3, sy - sr * 0.3);
+            ctx.closePath();
+            ctx.fill();
+        } else if (badgeType === 'hex') {
+            const r = size * 0.36;
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+                const ang = (Math.PI / 3) * i - Math.PI / 2;
+                const px = c + r * Math.cos(ang);
+                const py = c + r * Math.sin(ang);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
 
     function drawToCanvas(canvasEl) {
         const size = canvasEl.width;
@@ -506,18 +511,14 @@
 
         if (mode === 'ui') {
             const vb = currentViewBox.split(' ').map(Number);
-            const vbW = vb[2] || 24;
-            const vbH = vb[3] || 24;
             const target = size * 0.72;
             const off = (size - target) / 2;
 
             ctx.save();
             ctx.translate(off, off);
-            ctx.scale(target / vbW, target / vbH);
+            ctx.scale(target / (vb[2] || 24), target / (vb[3] || 24));
             ctx.fillStyle = iconColor;
-            currentPaths.forEach(d => {
-                try { ctx.fill(new Path2D(d)); } catch (e) {}
-            });
+            currentPaths.forEach(d => { try { ctx.fill(new Path2D(d)); } catch (e) {} });
             ctx.restore();
         } else {
             ctx.save();
@@ -543,28 +544,39 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
 
-            const brandSrc = document.getElementById('brandSource').value;
-            if (brandSrc === 'mono') {
-                const txt = (document.getElementById('monoText').value || 'V').toUpperCase();
-                const textGrad = ctx.createLinearGradient(0, size * 0.2, size, size * 0.8);
-                textGrad.addColorStop(0, '#F6DC7A');
-                textGrad.addColorStop(1, '#38BDF8');
+            const badgeType = document.getElementById('frameBadge').value;
+            drawVectorFrame(ctx, size, badgeType);
 
-                const fSize = Math.round(size * iconScale * (txt.length > 1 ? 0.82 : 1.05));
+            const centerType = document.getElementById('centerType').value;
+            const brandGrad = ctx.createLinearGradient(size * 0.25, size * 0.25, size * 0.75, size * 0.75);
+            brandGrad.addColorStop(0, '#F6DC7A');
+            brandGrad.addColorStop(1, '#38BDF8');
+
+            if (centerType === 'symbol') {
+                const vb = currentViewBox.split(' ').map(Number);
+                const effScale = badgeType === 'none' ? iconScale : iconScale * 0.72;
+                const target = size * effScale;
+                const off = (size - target) / 2;
+
+                ctx.save();
+                ctx.translate(off, off);
+                ctx.scale(target / (vb[2] || 24), target / (vb[3] || 24));
+                ctx.fillStyle = brandGrad;
+                currentPaths.forEach(d => { try { ctx.fill(new Path2D(d)); } catch (e) {} });
+                ctx.restore();
+            } else if (centerType === 'mono') {
+                const txt = (document.getElementById('monoText').value || 'V').toUpperCase();
+                const effScale = badgeType === 'none' ? iconScale : iconScale * 0.75;
+                const fSize = Math.round(size * effScale * (txt.length > 1 ? 0.8 : 1.0));
                 ctx.font = '800 ' + fSize + 'px -apple-system, BlinkMacSystemFont, sans-serif';
-                ctx.fillStyle = textGrad;
+                ctx.fillStyle = brandGrad;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(txt, size / 2, size / 2 + fSize * 0.04);
-            } else if ((brandSrc === 'upload' || brandSrc === 'ai') && uploadedAiImg) {
+            } else if (centerType === 'upload' && uploadedCustomImg) {
                 const imgSize = size * iconScale;
                 const pos = (size - imgSize) / 2;
-                ctx.drawImage(uploadedAiImg, pos, pos, imgSize, imgSize);
-            } else if (brandSrc === 'ai') {
-                ctx.fillStyle = '#94A3B8';
-                ctx.font = '600 ' + Math.round(size * 0.045) + 'px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('Нажмите «Создать ✦»', size / 2, size / 2);
+                ctx.drawImage(uploadedCustomImg, pos, pos, imgSize, imgSize);
             }
 
             if (!isPro && size >= 512) {
@@ -623,9 +635,7 @@
             link.download = 'ic_launcher_512.png';
             link.href = c.toDataURL('image/png');
             link.click();
-            if (!isPro) {
-                setTimeout(() => { openProModal(); }, 600);
-            }
+            if (!isPro) setTimeout(() => { openProModal(); }, 600);
         }
     }
 
@@ -644,3 +654,5 @@
 
 </body>
 </html>
+
+    
