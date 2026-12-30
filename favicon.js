@@ -1,0 +1,25 @@
+const favCanvas = Object.assign(document.createElement('canvas'), { width: 64, height: 64 });
+const favCtx = favCanvas.getContext('2d');
+favCtx.fillStyle = '#0F172A';
+favCtx.fillRect(0, 0, 64, 64);
+const favGrad = favCtx.createLinearGradient(0, 0, 64, 64);
+favGrad.addColorStop(0, '#F6DC7A');
+favGrad.addColorStop(1, '#38BDF8');
+favCtx.strokeStyle = favGrad;
+favCtx.lineWidth = 8;
+favCtx.lineCap = 'round';
+favCtx.lineJoin = 'round';
+favCtx.beginPath();
+favCtx.moveTo(16, 18);
+favCtx.lineTo(30, 48);
+favCtx.lineTo(44, 18);
+favCtx.stroke();
+favCtx.fillStyle = '#F6DC7A';
+favCtx.beginPath();
+favCtx.arc(48, 18, 6, 0, Math.PI * 2);
+favCtx.fill();
+
+const favTag = document.querySelector('link[rel="icon"]') || Object.assign(document.createElement('link'), { rel: 'icon' });
+favTag.type = 'image/png';
+favTag.href = favCanvas.toDataURL('image/png');
+document.head.appendChild(favTag);
